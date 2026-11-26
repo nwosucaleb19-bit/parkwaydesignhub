@@ -75,14 +75,14 @@ function LiveDropdown({ theme, state }) {
             <div key={opt} style={{
               padding: "12px 16px",
               fontFamily: RC_INPUT.font.family, fontSize: RC_INPUT.font.inputSize,
-              color: i === 0 ? "var(--pk-accent)" : RC_INPUT.text.input,
-              background: i === 0 ? "var(--pk-accent-soft, #FFF0F0)" : "transparent",
+              color: i === 0 ? "var(--hub-accent)" : RC_INPUT.text.input,
+              background: i === 0 ? "var(--hub-accent-soft, #FFF0F0)" : "transparent",
               borderBottom: i < SAMPLE_OPTIONS.length - 1 ? `1px solid ${RC_INPUT.border.default}22` : "none",
               cursor: "pointer",
               fontWeight: i === 0 ? 600 : 400,
             }}>
               {opt}
-              {i === 0 && <Check size={16} color="var(--pk-accent)" style={{ float: "right" }} />}
+              {i === 0 && <Check size={16} color="var(--hub-accent)" style={{ float: "right" }} />}
             </div>
           ))}
         </div>
@@ -119,8 +119,8 @@ export default function RcDropdown({
   const disabled = state === "disabled";
   const hasError  = state === "error";
 
-  const BORDER = { default: "#9ea2b3", open: "#3e414c", error: "#e62e2e",
-                   success: "#069952", disabled: "#9ea2b3" };
+  const BORDER = { default: "#9ea2b3", open: "#3e414c", error: "#CC0000",
+                   success: "#1A7431", disabled: "#9ea2b3" };
   const BG = theme === "filled"
     ? { default: "#f6f7f9", open: "#f5f8ff", error: "rgba(255,230,230,0.6)",
         success: "rgba(230,255,243,0.6)", disabled: "#f6f7f9" }
@@ -131,8 +131,8 @@ export default function RcDropdown({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 4, position: "relative" }}>
-      {label && <label style={{ font: "600 14px/1.6 'Noto Sans',sans-serif",
-                                color: hasError ? "#e62e2e" : "#141519" }}>{label}</label>}
+      {label && <label style={{ font: "600 14px/1.6 Manrope,sans-serif",
+                                color: hasError ? "#CC0000" : "#141519" }}>{label}</label>}
       <button
         type="button"
         onClick={() => !disabled && setOpen(o => !o)}
@@ -140,7 +140,7 @@ export default function RcDropdown({
                  padding: "12px 16px", borderRadius: 4,
                  border: \`1px solid \${BORDER[activeState]}\`,
                  background: BG[activeState] || "transparent",
-                 font: "400 16px/24px 'Noto Sans',sans-serif",
+                 font: "400 16px/24px Manrope,sans-serif",
                  color: selected ? "#141519" : "#838799",
                  cursor: disabled ? "not-allowed" : "pointer",
                  opacity: disabled ? 0.5 : 1 }}
@@ -160,7 +160,7 @@ export default function RcDropdown({
             <div key={opt.value}
               onClick={() => { onChange(opt.value); setOpen(false); }}
               style={{ padding: "12px 16px", cursor: "pointer",
-                       fontFamily: "'Noto Sans',sans-serif", fontSize: 16,
+                       fontFamily: "Manrope,sans-serif", fontSize: 16,
                        color: opt.value === value ? "var(--rc-tangerine-01)" : "#141519" }}>
               {opt.label}
             </div>
@@ -168,7 +168,7 @@ export default function RcDropdown({
         </div>
       )}
       {hasError && errorMsg && (
-        <span style={{ font: "400 12px/16px 'Noto Sans',sans-serif", color: "#e62e2e" }}>{errorMsg}</span>
+        <span style={{ font: "400 12px/16px Manrope,sans-serif", color: "#CC0000" }}>{errorMsg}</span>
       )}
     </div>
   );
@@ -200,15 +200,15 @@ class _RcDropdownState<T> extends State<RcDropdown<T>> {
   static const _border = {
     RcInputState.idle:     Color(0xFF9EA2B3),
     RcInputState.focused:  Color(0xFF3E414C),
-    RcInputState.error:    Color(0xFFE62E2E),
-    RcInputState.success:  Color(0xFF069952),
+    RcInputState.error:    Color(0xFFCC0000),
+    RcInputState.success:  Color(0xFF1A7431),
     RcInputState.disabled: Color(0xFF9EA2B3),
   };
   static const _bgFilled = {
     RcInputState.idle:    Color(0xFFF6F7F9),
     RcInputState.focused: Color(0xFFF5F8FF),
     RcInputState.error:   Color(0x26FF0000),
-    RcInputState.success: Color(0x26069952),
+    RcInputState.success: Color(0x261A7431),
     RcInputState.disabled:Color(0xFFF6F7F9),
   };
 
@@ -219,9 +219,9 @@ class _RcDropdownState<T> extends State<RcDropdown<T>> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min,
       children: [
-        Text(widget.label, style: TextStyle(fontFamily: 'Noto Sans', fontSize: 14,
+        Text(widget.label, style: TextStyle(fontFamily: 'Manrope', fontSize: 14,
           fontWeight: FontWeight.w600,
-          color: hasError ? const Color(0xFFE62E2E) : const Color(0xFF141519))),
+          color: hasError ? const Color(0xFFCC0000) : const Color(0xFF141519))),
         const SizedBox(height: 4),
         Container(
           decoration: BoxDecoration(
@@ -235,7 +235,7 @@ class _RcDropdownState<T> extends State<RcDropdown<T>> {
               onChanged: disabled ? null : widget.onChanged,
               isExpanded: true,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 16,
+              style: const TextStyle(fontFamily: 'Manrope', fontSize: 16,
                                      color: Color(0xFF141519)),
             ),
           ),
@@ -243,7 +243,7 @@ class _RcDropdownState<T> extends State<RcDropdown<T>> {
         if (hasError && widget.errorText != null)
           Padding(padding: const EdgeInsets.only(top: 4),
             child: Text(widget.errorText!, style: const TextStyle(
-              fontFamily: 'Noto Sans', fontSize: 12, color: Color(0xFFE62E2E)))),
+              fontFamily: 'Manrope', fontSize: 12, color: Color(0xFFCC0000)))),
       ],
     );
   }
@@ -259,7 +259,7 @@ const PROPS_ROWS = [
   ["errorMsg", "string",                                             "—",          "Validation message shown in the error state."],
 ];
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 export default function InputsDropdown({ fw, setFw }) {
   const app = useTheme();
@@ -280,7 +280,7 @@ export default function InputsDropdown({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Switch theme and state to preview the dropdown trigger." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">Theme</span>
@@ -297,19 +297,19 @@ export default function InputsDropdown({ fw, setFw }) {
       </PreviewStage>
 
       <SectionHeader label="State tokens" />
-      <div style={{ borderRadius: 10, border: "1px solid var(--pk-line)", overflow: "hidden", marginTop: 8 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "100px 1fr 1fr", padding: "10px 16px", background: "var(--pk-surface-raised)", borderBottom: "1px solid var(--pk-line)" }}>
+      <div style={{ borderRadius: 10, border: "1px solid var(--hub-line)", overflow: "hidden", marginTop: 8 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "100px 1fr 1fr", padding: "10px 16px", background: "var(--hub-raised)", borderBottom: "1px solid var(--hub-line)" }}>
           {["State", "Border", "Background (Filled)"].map(h => <span key={h} className="ph-rowlabel" style={{ fontWeight: 600 }}>{h}</span>)}
         </div>
         {STATE_ROWS.map(({ label: s, border, bg }) => (
-          <div key={s} style={{ display: "grid", gridTemplateColumns: "100px 1fr 1fr", padding: "10px 16px", borderBottom: "1px solid var(--pk-line-soft)", alignItems: "center" }}>
+          <div key={s} style={{ display: "grid", gridTemplateColumns: "100px 1fr 1fr", padding: "10px 16px", borderBottom: "1px solid var(--hub-line-soft)", alignItems: "center" }}>
             <span className="ph-rowlabel">{s}</span>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 14, height: 14, borderRadius: "50%", background: border, flexShrink: 0 }} />
               <code style={{ fontSize: 12 }}>{border}</code>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ width: 14, height: 14, borderRadius: "50%", background: bg, flexShrink: 0, border: "1px solid var(--pk-line)" }} />
+              <span style={{ width: 14, height: 14, borderRadius: "50%", background: bg, flexShrink: 0, border: "1px solid var(--hub-line)" }} />
               <code style={{ fontSize: 12 }}>{bg}</code>
             </div>
           </div>
@@ -330,6 +330,25 @@ export default function InputsDropdown({ fw, setFw }) {
             ))}
           </tbody>
         </table>
+      </div>
+      <SectionHeader label="Usage guidelines" />
+      <div className="ph-guidance">
+        <div>
+          <p className="ph-guidehead"><span className="ph-dot ok" aria-hidden="true" />Do</p>
+          <ul className="ph-guidelist">
+            <li>Always show a visible label above the trigger.</li>
+            <li>Use it for more than 5 fixed choices; sort them alphabetically unless there's a clearer order.</li>
+            <li>Match the theme (Outline or Filled) to the other fields in the form.</li>
+          </ul>
+        </div>
+        <div>
+          <p className="ph-guidehead"><span className="ph-dot err" aria-hidden="true" />Don't</p>
+          <ul className="ph-guidelist">
+            <li>Don't use it for 2–3 options — use radio buttons instead.</li>
+            <li>Don't mix Outline and Filled themes in the same form.</li>
+            <li>Don't show the Success state until the selection has actually been validated.</li>
+          </ul>
+        </div>
       </div>
     </>
   );

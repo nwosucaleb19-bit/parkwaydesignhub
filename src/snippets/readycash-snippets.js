@@ -16,6 +16,7 @@ export const rcCssTokens = `:root {
   --rc-grey-07: #BBBBBB;  --rc-grey-08: #868686;
   --rc-grey-09: #444444;  --rc-grey-10: #1F1F1F;
   --rc-grey-11: #171616;  --rc-grey-12: #000000;
+  --rc-grey-13: #6B6B6B;  /* secondary text — WCAG AA */
   --rc-white-01: #FFFFFF;
 
   /* ReadyCash — Alternative: Buff */
@@ -26,8 +27,8 @@ export const rcCssTokens = `:root {
   --rc-buff-09: #302C1C;
 
   /* Messaging */
-  --rc-success: #36CC4F;
-  --rc-error:   #FF0000;
+  --rc-success: #1A7431;   /* WCAG AA on white */
+  --rc-error:   #CC0000;   /* WCAG AA on white */
 
   /* Accent — Magenta */
   --rc-accent-magenta-0:   #F5F8FF;  --rc-accent-magenta-10:  #FFD5FE;
@@ -95,13 +96,13 @@ module.exports = {
           40: "#F9AA4D", 50: "#F89929", 60: "#CF8022", 70: "#A5661B",
           80: "#7C4C14", 90: "#53330E", 100: "#321F08",
         },
-        success: "#36CC4F",
-        error: "#FF0000",
+        success: "#1A7431",
+        error: "#CC0000",
       },
       spacing: { 1: "8px", 2: "16px", 3: "24px", 4: "32px",
                  5: "40px", 6: "48px", 7: "56px", 8: "64px" },
       fontFamily: {
-        sans: ['"Noto Sans"', "sans-serif"],
+        sans: ["Manrope", "sans-serif"],
       },
     },
   },
@@ -135,6 +136,7 @@ abstract class RcColors {
   static const grey10 = Color(0xFF1F1F1F);
   static const grey11 = Color(0xFF171616);
   static const grey12 = Color(0xFF000000);
+  static const grey13 = Color(0xFF6B6B6B); // secondary text, WCAG AA
   static const white01 = Color(0xFFFFFFFF);
 
   // Alternative — Buff
@@ -149,8 +151,8 @@ abstract class RcColors {
   static const buff09 = Color(0xFF302C1C);
 
   // Messaging
-  static const success = Color(0xFF36CC4F);
-  static const error   = Color(0xFFFF0000);
+  static const success = Color(0xFF1A7431); // WCAG AA on white
+  static const error   = Color(0xFFCC0000); // WCAG AA on white
 
   // Accent — Magenta
   static const accentMagenta0   = Color(0xFFF5F8FF);
@@ -229,7 +231,7 @@ export default function RcButton({
 .rc-btn {
   height: 56px; border-radius: 4px; border: 0; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
-  gap: 6px; font: 500 16px/1 'Noto Sans', sans-serif;
+  gap: 6px; font: 500 16px/1 Manrope, sans-serif;
   color: var(--rc-grey-01); transition: background .15s ease;
 }
 .rc-btn--rounded { border-radius: 28px; }
@@ -275,7 +277,7 @@ const width = computed(() => WIDTHS[props.size]);
 .rc-btn {
   height: 56px; border-radius: 4px; border: 0; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
-  gap: 6px; font: 500 16px/1 'Noto Sans', sans-serif;
+  gap: 6px; font: 500 16px/1 Manrope, sans-serif;
   color: var(--rc-grey-01); transition: background .15s ease;
 }
 .rc-btn--rounded { border-radius: 28px; }
@@ -344,7 +346,7 @@ class RcButton extends StatelessWidget {
             states.contains(WidgetState.disabled)
               ? RcColors.grey07 : RcColors.grey01),
           textStyle: const WidgetStatePropertyAll(TextStyle(
-            fontFamily: 'Noto Sans', fontSize: 16,
+            fontFamily: 'Manrope', fontSize: 16,
             fontWeight: FontWeight.w500)),
         ),
         child: Text(label),
@@ -376,8 +378,8 @@ export default function RcInput({
   const hasError = state === "error";
 
   const borderColor = {
-    default: "#9ea2b3", focused: "#3e414c", error: "#e62e2e",
-    success: "#069952", disabled: "#9ea2b3",
+    default: "#9ea2b3", focused: "#3e414c", error: "#CC0000",
+    success: "#1A7431", disabled: "#9ea2b3",
   }[state];
 
   const bg = theme === "filled" ? ({
@@ -390,8 +392,8 @@ export default function RcInput({
     <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
       {label && (
         <label style={{
-          font: "600 14px/1.6 'Noto Sans', sans-serif",
-          color: hasError ? "#e62e2e" : "#141519",
+          font: "600 14px/1.6 Manrope, sans-serif",
+          color: hasError ? "#CC0000" : "#141519",
         }}>
           {label}{mandatory && <span aria-hidden="true"> *</span>}
         </label>
@@ -412,17 +414,17 @@ export default function RcInput({
           onChange={onChange}
           style={{
             flex: 1, border: 0, background: "transparent", outline: "none",
-            font: "400 16px/24px 'Noto Sans', sans-serif",
+            font: "400 16px/24px Manrope, sans-serif",
             color: disabled ? "#838799" : "#141519",
           }}
           {...rest}
         />
       </div>
       {hasError && errorMsg && (
-        <span style={{ font: "400 12px/16px 'Noto Sans', sans-serif", color: "#e62e2e" }}>{errorMsg}</span>
+        <span style={{ font: "400 12px/16px Manrope, sans-serif", color: "#CC0000" }}>{errorMsg}</span>
       )}
       {!hasError && helpText && (
-        <span style={{ font: "400 12px/16px 'Noto Sans', sans-serif", color: "#6b6f80" }}>{helpText}</span>
+        <span style={{ font: "400 12px/16px Manrope, sans-serif", color: "#6b6f80" }}>{helpText}</span>
       )}
     </div>
   );
@@ -446,7 +448,7 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue"]);
 
 const BORDER = { default: "#9ea2b3", focused: "#3e414c",
-                 error: "#e62e2e", success: "#069952", disabled: "#9ea2b3" };
+                 error: "#CC0000", success: "#1A7431", disabled: "#9ea2b3" };
 const BG_FILLED = { default: "#f6f7f9", focused: "#f5f8ff",
                     error: "rgba(255,230,230,0.6)", success: "rgba(230,255,243,0.6)", disabled: "#f6f7f9" };
 
@@ -462,8 +464,8 @@ const fieldStyle = computed(() => ({
 
 <template>
   <div style="display:flex;flex-direction:column;gap:4px">
-    <label v-if="label" :style="{ font: '600 14px/1.6 \\'Noto Sans\\', sans-serif',
-                                   color: state === 'error' ? '#e62e2e' : '#141519' }">
+    <label v-if="label" :style="{ font: '600 14px/1.6 Manrope, sans-serif',
+                                   color: state === 'error' ? '#CC0000' : '#141519' }">
       {{ label }}<span v-if="mandatory" aria-hidden="true"> *</span>
     </label>
     <div :style="fieldStyle">
@@ -475,14 +477,14 @@ const fieldStyle = computed(() => ({
         :value="modelValue"
         @input="emit('update:modelValue', $event.target.value)"
         :style="{ flex: 1, border: 0, background: 'transparent', outline: 'none',
-                  font: '400 16px/24px \\'Noto Sans\\', sans-serif',
+                  font: '400 16px/24px Manrope, sans-serif',
                   color: state === 'disabled' ? '#838799' : '#141519' }"
       />
     </div>
     <span v-if="state === 'error' && errorMsg"
-          style="font: 400 12px/16px 'Noto Sans', sans-serif; color: #e62e2e">{{ errorMsg }}</span>
+          style="font: 400 12px/16px Manrope, sans-serif; color: #CC0000">{{ errorMsg }}</span>
     <span v-else-if="helpText"
-          style="font: 400 12px/16px 'Noto Sans', sans-serif; color: #6b6f80">{{ helpText }}</span>
+          style="font: 400 12px/16px Manrope, sans-serif; color: #6b6f80">{{ helpText }}</span>
   </div>
 </template>`;
 
@@ -518,8 +520,8 @@ class RcInput extends StatelessWidget {
   static const _border = {
     RcInputState.idle:     Color(0xFF9EA2B3),
     RcInputState.focused:  Color(0xFF3E414C),
-    RcInputState.error:    Color(0xFFE62E2E),
-    RcInputState.success:  Color(0xFF069952),
+    RcInputState.error:    Color(0xFFCC0000),
+    RcInputState.success:  Color(0xFF1A7431),
     RcInputState.disabled: Color(0xFF9EA2B3),
   };
 
@@ -527,7 +529,7 @@ class RcInput extends StatelessWidget {
     RcInputState.idle:     Color(0xFFF6F7F9),
     RcInputState.focused:  Color(0xFFF5F8FF),
     RcInputState.error:    Color(0x26FF0000),
-    RcInputState.success:  Color(0x26069952),
+    RcInputState.success:  Color(0x261A7431),
     RcInputState.disabled: Color(0xFFF6F7F9),
   };
 
@@ -548,9 +550,9 @@ class RcInput extends StatelessWidget {
             child: Text(
               mandatory ? '\$label *' : label!,
               style: TextStyle(
-                fontFamily: 'Noto Sans', fontSize: 14,
+                fontFamily: 'Manrope', fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: hasError ? const Color(0xFFE62E2E) : const Color(0xFF141519),
+                color: hasError ? const Color(0xFFCC0000) : const Color(0xFF141519),
               ),
             ),
           ),
@@ -566,7 +568,7 @@ class RcInput extends StatelessWidget {
               controller: controller,
               enabled: !disabled,
               style: const TextStyle(
-                fontFamily: 'Noto Sans', fontSize: 16, height: 1.5,
+                fontFamily: 'Manrope', fontSize: 16, height: 1.5,
                 color: Color(0xFF141519)),
               decoration: InputDecoration(
                 hintText: placeholder,
@@ -582,14 +584,14 @@ class RcInput extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(errorText!,
-              style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 12,
-                color: Color(0xFFE62E2E))),
+              style: const TextStyle(fontFamily: 'Manrope', fontSize: 12,
+                color: Color(0xFFCC0000))),
           )
         else if (helpText != null)
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(helpText!,
-              style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 12,
+              style: const TextStyle(fontFamily: 'Manrope', fontSize: 12,
                 color: Color(0xFF6B6F80))),
           ),
       ],

@@ -9,21 +9,30 @@ const KEYPAD_CSS = `.pk-keypad { display: flex; flex-direction: column; align-it
 .pk-keypad__head { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 32px 0; }
 .pk-keypad__boxes { display: flex; gap: 13px; }
 .pk-keypad__box { width: 44px; height: 44px; display: grid; place-items: center;
-  border: 1px solid var(--pk-border); border-radius: 8px; font: 700 20px Manrope; color: var(--pk-text); }
-.pk-keypad__box.is-active { border-color: var(--pk-tangerine-01); }
+  border: 1px solid var(--pk-border); border-radius: var(--pk-radius-md); font: 700 20px Manrope; color: var(--pk-text); }
+.pk-keypad__box.is-active { border-color: var(--pk-accent-line); }
 .pk-keypad__dots { display: flex; gap: 16px; }
 .pk-keypad__dot { position: relative; width: 15px; height: 15px; }
-.pk-keypad__dot img { position: absolute; display: block; max-width: none; }
-.pk-keypad__dot img.is-empty { left: -1px; top: -1px; }   /* 17px ring centred on 15px slot */
+/* Figma dot + Face ID SVGs used as masks so they take --pk-accent-line (brown, 3:1+) */
+.pk-keypad__dot i { position: absolute; display: block; background: var(--pk-accent-line); }
+.pk-keypad__dot i.is-filled { left: 0; top: 0; width: 15px; height: 15px;
+  -webkit-mask: url(/assets/wallet/dot-filled.svg) center / 15px no-repeat;
+  mask: url(/assets/wallet/dot-filled.svg) center / 15px no-repeat; }
+.pk-keypad__dot i.is-empty { left: -1px; top: -1px; width: 17px; height: 17px;   /* 17px ring centred on 15px slot */
+  -webkit-mask: url(/assets/wallet/dot-empty.svg) center / 17px no-repeat;
+  mask: url(/assets/wallet/dot-empty.svg) center / 17px no-repeat; }
+.pk-keypad__faceid { width: 32px; height: 32px; background: var(--pk-accent-line);
+  -webkit-mask: url(/assets/wallet/face-id.svg) center / 32px no-repeat;
+  mask: url(/assets/wallet/face-id.svg) center / 32px no-repeat; }
 .pk-keypad__forgot { background: none; border: 0; padding: 0; cursor: pointer;
   font: 500 12px Manrope; letter-spacing: -0.24px; color: var(--pk-label); text-decoration: underline; }
 .pk-keypad__grid { display: grid; grid-template-columns: repeat(3, 68px); gap: 32px; }
-.pk-keypad__key { width: 68px; height: 68px; border: 0; border-radius: 100px; cursor: pointer;
+.pk-keypad__key { width: 68px; height: 68px; border: 0; border-radius: var(--pk-radius-pill); cursor: pointer;
   display: grid; place-items: center; background: var(--pk-key-bg);
   font: 700 20px Manrope; color: var(--pk-text); }
 .pk-keypad__key:active { transform: scale(.95); }
 .pk-keypad__key--ghost { background: transparent; }
-.pk-keypad__key--back { width: 59px; height: 59px; border-radius: 8px; background: transparent; place-self: center; }
+.pk-keypad__key--back { width: 59px; height: 59px; border-radius: var(--pk-radius-md); background: transparent; place-self: center; }
 /* backspace.svg used as a mask so the glyph follows --pk-text in dark mode */
 .pk-keypad__backspace { width: 32px; height: 32px; background: var(--pk-text);
   -webkit-mask: url(/assets/wallet/backspace.svg) center / 32px no-repeat;
@@ -74,8 +83,8 @@ export default function PkKeypad({
               {Array.from({ length }, (_, i) => (
                 <span key={i} className="pk-keypad__dot">
                   {i < code.length
-                    ? <img src="/assets/wallet/dot-filled.svg" width="15" height="15" alt="" />
-                    : <img className="is-empty" src="/assets/wallet/dot-empty.svg" width="17" height="17" alt="" />}
+                    ? <i className="is-filled" />
+                    : <i className="is-empty" />}
                 </span>
               ))}
             </div>
@@ -91,7 +100,7 @@ export default function PkKeypad({
         ))}
         {variant === "passcode" && onBiometric ? (
           <button type="button" className="pk-keypad__key pk-keypad__key--ghost" onClick={onBiometric} aria-label="Use Face ID">
-            <img src="/assets/wallet/face-id.svg" width="32" height="32" alt="" />
+            <span className="pk-keypad__faceid" />
           </button>
         ) : <span aria-hidden="true" />}
         <button type="button" className="pk-keypad__key" onClick={() => press("0")}>0</button>
@@ -144,8 +153,8 @@ defineExpose({ clear: () => (code.value = "") });
       <template v-else>
         <div class="pk-keypad__dots" aria-hidden="true">
           <span v-for="i in size" :key="i" class="pk-keypad__dot">
-            <img v-if="i <= code.length" src="/assets/wallet/dot-filled.svg" width="15" height="15" alt="" />
-            <img v-else class="is-empty" src="/assets/wallet/dot-empty.svg" width="17" height="17" alt="" />
+            <i v-if="i <= code.length" class="is-filled" />
+            <i v-else class="is-empty" />
           </span>
         </div>
         <button type="button" class="pk-keypad__forgot" @click="emit('forgot')">Forgot Passcode?</button>
@@ -157,7 +166,7 @@ defineExpose({ clear: () => (code.value = "") });
       <button v-for="d in digits" :key="d" type="button" class="pk-keypad__key" @click="press(d)">{{ d }}</button>
       <button v-if="variant === 'passcode' && biometric" type="button"
         class="pk-keypad__key pk-keypad__key--ghost" aria-label="Use Face ID" @click="emit('biometric')">
-        <img src="/assets/wallet/face-id.svg" width="32" height="32" alt="" />
+        <span class="pk-keypad__faceid" />
       </button>
       <span v-else aria-hidden="true" />
       <button type="button" class="pk-keypad__key" @click="press('0')">0</button>
@@ -220,6 +229,8 @@ class PkKeypadState extends State<PkKeypad> {
     final keyBg = dark ? PkSurfaceDark.keyBg : PkSurfaceLight.keyBg;
     final border = dark ? PkSurfaceDark.border : PkSurfaceLight.border;
     final label = dark ? PkSurfaceDark.label : PkSurfaceLight.label;
+    final line = dark ? PkSurfaceDark.accentLine : PkSurfaceLight.accentLine;
+    final lineFilter = ColorFilter.mode(line, BlendMode.srcIn);
 
     Widget key(String d) => _Key(bg: keyBg, onTap: () => _press(d),
       semantics: d, child: Text(d, style: TextStyle(fontFamily: 'Manrope',
@@ -230,8 +241,8 @@ class PkKeypadState extends State<PkKeypad> {
           for (var i = 0; i < _len; i++) Container(
             width: 44, height: 44, margin: EdgeInsets.only(left: i == 0 ? 0 : 13),
             alignment: Alignment.center,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: i == _code.length ? PkColors.tangerine01 : border)),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(PkRadius.md),
+              border: Border.all(color: i == _code.length ? line : border)),
             child: Text(i < _code.length ? '•' : '', style: TextStyle(fontFamily: 'Manrope',
               fontWeight: FontWeight.w700, fontSize: 20, color: text)),
           ),
@@ -242,7 +253,8 @@ class PkKeypadState extends State<PkKeypad> {
               padding: EdgeInsets.only(left: i == 0 ? 0 : 16),
               child: SizedBox(width: 15, height: 15, child: OverflowBox(maxWidth: 17, maxHeight: 17,
                 child: SvgPicture.asset(i < _code.length
-                  ? 'assets/wallet/dot-filled.svg' : 'assets/wallet/dot-empty.svg'))),
+                  ? 'assets/wallet/dot-filled.svg' : 'assets/wallet/dot-empty.svg',
+                  colorFilter: lineFilter))),
             ),
           ]),
           const SizedBox(height: 24),
@@ -265,14 +277,14 @@ class PkKeypadState extends State<PkKeypad> {
         Row(mainAxisSize: MainAxisSize.min, children: [
           widget.variant == PkKeypadVariant.passcode && widget.onBiometric != null
             ? _Key(bg: Colors.transparent, onTap: widget.onBiometric!, semantics: 'Use Face ID',
-                child: SvgPicture.asset('assets/wallet/face-id.svg', width: 32, height: 32))
+                child: SvgPicture.asset('assets/wallet/face-id.svg', width: 32, height: 32, colorFilter: lineFilter))
             : const SizedBox(width: 68, height: 68),
           const SizedBox(width: 32),
           key('0'),
           const SizedBox(width: 32),
           SizedBox(width: 68, height: 68, child: Center(child: Semantics(
             button: true, label: 'Delete last digit',
-            child: InkWell(onTap: _back, borderRadius: BorderRadius.circular(8),
+            child: InkWell(onTap: _back, borderRadius: BorderRadius.circular(PkRadius.md),
               child: SizedBox(width: 59, height: 59, child: Center(child: SvgPicture.asset(
                 'assets/wallet/backspace.svg', width: 32, height: 32,
                 colorFilter: ColorFilter.mode(text, BlendMode.srcIn)))))))),

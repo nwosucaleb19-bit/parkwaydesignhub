@@ -36,7 +36,7 @@ export function Stage({ children, tall, caption }) {
 const PG_ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px" };
 export function ModeRow({ mode, setMode, divider = true }) {
   return (
-    <div style={divider ? { ...PG_ROW, borderBottom: "1px solid var(--pk-line-soft)" } : PG_ROW}>
+    <div style={divider ? { ...PG_ROW, borderBottom: "1px solid var(--hub-line-soft)" } : PG_ROW}>
       <span className="ph-rowlabel">Mode</span>
       <Tabs small value={mode} onChange={setMode} label="Preview mode" items={[["light", "Light"], ["dark", "Dark"]]} />
     </div>

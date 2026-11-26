@@ -30,11 +30,17 @@ To keep pulling from Figma in Claude Code, add the Dev Mode MCP server
 - Single-page React app, Vite. Everything currently lives in
   src/ParkwayHub.jsx: token data (extracted from Figma), snippet-generator
   strings for the three frameworks, page components, and the shell.
-- Styling is inline + a small <style> block, using Parkway's own tokens
-  (the hub dogfoods the design system).
-- PP Right Gothic is licensed; the hub previews display type with Archivo
-  (font-stretch 125%) as a stand-in. Production consumers must bundle the
-  real font. Do not "fix" this by substituting another font in snippets.
+- Tokens: src/snippets/tokens.js (cssTokens) is the single source of truth.
+  src/exportTokens.js injects it at startup, so live previews use the exact
+  --pk-* values developers copy. The hub's own UI uses a separate --hub-*
+  namespace (src/styles.css). Never define --pk-* in hub CSS, and never use
+  --hub-* in snippets or component previews.
+- PP Right Gothic Wide is licensed and bundled in public/fonts/ (loaded via
+  @font-face in src/styles.css); the hub renders the real font. Production
+  consumers must bundle it themselves. Do not substitute another font in
+  snippets.
+- design.md (repo root) documents the system for AI agents — tokens,
+  components, rules. Keep it in sync when tokens or components change.
 
 ## Conventions
 

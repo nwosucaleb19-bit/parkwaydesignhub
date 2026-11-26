@@ -97,7 +97,7 @@ export default function RcPinInput({
   const arr  = value.padEnd(digits, "").split("").slice(0, digits);
   const disabled = state === "disabled";
 
-  const BORDER = { idle: "#9ea2b3", error: "#e62e2e", success: "#069952", disabled: "#9ea2b3" };
+  const BORDER = { idle: "#9ea2b3", error: "#CC0000", success: "#1A7431", disabled: "#9ea2b3" };
   const BG     = { error: "rgba(255,230,230,0.6)", success: "rgba(230,255,243,0.6)" };
 
   const handleKey = (e, i) => {
@@ -126,7 +126,7 @@ export default function RcPinInput({
             width: 48, height: 56, textAlign: "center", fontSize: 20,
             border: \`\${focused === i ? "2" : "1"}px solid \${BORDER[state]}\`,
             borderRadius: 4, background: BG[state] || "transparent",
-            fontFamily: "'Noto Sans', sans-serif",
+            fontFamily: "Manrope, sans-serif",
             color: "#141519", outline: "none",
             opacity: disabled ? 0.5 : 1, cursor: disabled ? "not-allowed" : "text",
           }}
@@ -174,8 +174,8 @@ class _RcPinInputState extends State<RcPinInput> {
 
   static const _border = {
     RcPinState.idle:     Color(0xFF9EA2B3),
-    RcPinState.error:    Color(0xFFE62E2E),
-    RcPinState.success:  Color(0xFF069952),
+    RcPinState.error:    Color(0xFFCC0000),
+    RcPinState.success:  Color(0xFF1A7431),
     RcPinState.disabled: Color(0xFF9EA2B3),
   };
 
@@ -198,13 +198,13 @@ class _RcPinInputState extends State<RcPinInput> {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             obscureText: true,
-            style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 20),
+            style: const TextStyle(fontFamily: 'Manrope', fontSize: 20),
             decoration: InputDecoration(
               counterText: "",
               filled: widget.state == RcPinState.error || widget.state == RcPinState.success,
               fillColor: widget.state == RcPinState.error
                 ? const Color(0x26FF0000)
-                : const Color(0x26069952),
+                : const Color(0x261A7431),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(4),
                 borderSide: BorderSide(color: borderColor)),
@@ -234,7 +234,7 @@ const PROPS_ROWS = [
   ["state",        '"idle" | "error" | "success" | "disabled"', '"idle"', "Controls border colour and background tint."],
 ];
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 export default function InputsPin6({ fw, setFw }) {
   const app = useTheme();
@@ -255,7 +255,7 @@ export default function InputsPin6({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={{ ...ROW, borderBottom: 0 }}>
           <span className="ph-rowlabel">State</span>
@@ -270,10 +270,10 @@ export default function InputsPin6({ fw, setFw }) {
       <SectionHeader label="State tokens — border colour" />
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
         {Object.entries(BOX_BORDER).map(([s, color]) => (
-          <div key={s} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, border: "1px solid var(--pk-line)", background: "var(--pk-surface-raised)" }}>
+          <div key={s} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, border: "1px solid var(--hub-line)", background: "var(--hub-raised)" }}>
             <span style={{ width: 14, height: 14, borderRadius: "50%", background: color, flexShrink: 0 }} />
             <span className="ph-rowlabel" style={{ textTransform: "capitalize" }}>{s}</span>
-            <code style={{ fontSize: 12, color: "var(--pk-text-faint)" }}>{color}</code>
+            <code style={{ fontSize: 12, color: "var(--hub-text-faint)" }}>{color}</code>
           </div>
         ))}
       </div>

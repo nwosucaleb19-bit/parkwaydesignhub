@@ -109,7 +109,7 @@ export default function Logo({ product }) {
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 4, flexWrap: "wrap" }}>
         <span className="ph-rowlabel" style={{ fontSize: 12 }}>PNG size</span>
         <Tabs small value={scale} onChange={setScale} label="PNG export size" items={[["1", "1×"], ["2", "2×"], ["3", "3×"]]} />
-        <span style={{ font: "500 11px var(--pk-mono)", color: "var(--pk-text-faint)" }}>applies to PNG downloads</span>
+        <span style={{ font: "500 11px var(--hub-mono)", color: "var(--hub-text-faint)" }}>applies to PNG downloads</span>
       </div>
 
       <SectionHeader
@@ -138,13 +138,13 @@ export default function Logo({ product }) {
       )}
 
       <SectionHeader label="Brand color" desc={`The single accent used across the ${brandName} system.`} />
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid var(--pk-line-soft)", padding: "14px 2px" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid var(--hub-line-soft)", padding: "14px 2px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ width: 26, height: 26, borderRadius: 7, background: accentHex, display: "inline-block" }} aria-hidden="true" />
           <span className="ph-rowlabel">Atomic Tangerine</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <span style={{ font: "500 12px var(--pk-mono)", color: "var(--pk-text-muted)" }}>{accentHex}</span>
+          <span style={{ font: "500 12px var(--hub-mono)", color: "var(--hub-text-muted)" }}>{accentHex}</span>
           <button type="button" className="ph-copy" onClick={() => copyText(accentHex, setOk)} aria-live="polite">
             {ok ? "Copied" : "Copy"}
           </button>

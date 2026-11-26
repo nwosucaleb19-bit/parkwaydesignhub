@@ -6,15 +6,17 @@
 // ════════════════════════════════════════════════════════════════════
 
 const FEEDBACK_CSS = `.pk-feedback { display: flex; align-items: center; gap: 6px; margin: 0; padding: 8px;
-  border-radius: 10px; font: 600 12px/1.415 Manrope; }
-.pk-feedback img { display: block; flex: none; }
+  border-radius: var(--pk-radius-lg); font: 600 12px/1.415 Manrope; }
+.pk-feedback__icon { width: 18px; height: 18px; flex: none; background: currentColor;
+  -webkit-mask: var(--icon) center / 18px no-repeat; mask: var(--icon) center / 18px no-repeat; }
+/* Icons are masks so they take the (AA-compliant) text colour */
+.pk-feedback--error   .pk-feedback__icon { --icon: url(/assets/wallet/x-circle.svg); }
+.pk-feedback--success .pk-feedback__icon { --icon: url(/assets/wallet/check-circle.svg); }
 .pk-feedback--error   { background: var(--pk-feedback-error-bg);   color: var(--pk-feedback-error-fg); }
 .pk-feedback--success { background: var(--pk-feedback-success-bg); color: var(--pk-feedback-success-fg); }`;
 
 export const reactFeedback = `// PkInputFeedback.jsx — Parkway Wallet
 import "./parkway-input-feedback.css";
-
-const ICON = { error: "/assets/wallet/x-circle.svg", success: "/assets/wallet/check-circle.svg" };
 
 export default function PkInputFeedback({ variant = "error", id, children }) {
   return (
@@ -23,7 +25,7 @@ export default function PkInputFeedback({ variant = "error", id, children }) {
       className={\`pk-feedback pk-feedback--\${variant}\`}
       role={variant === "error" ? "alert" : "status"}
     >
-      <img src={ICON[variant]} width="18" height="18" alt="" />
+      <span className="pk-feedback__icon" aria-hidden="true" />
       {children}
     </p>
   );
@@ -40,12 +42,11 @@ ${FEEDBACK_CSS}
 export const vueFeedback = `<!-- PkInputFeedback.vue — Parkway Wallet -->
 <script setup>
 defineProps({ variant: { type: String, default: "error" } }); // "error" | "success"
-const ICON = { error: "/assets/wallet/x-circle.svg", success: "/assets/wallet/check-circle.svg" };
 </script>
 
 <template>
   <p class="pk-feedback" :class="\`pk-feedback--\${variant}\`" :role="variant === 'error' ? 'alert' : 'status'">
-    <img :src="ICON[variant]" width="18" height="18" alt="" />
+    <span class="pk-feedback__icon" aria-hidden="true" />
     <slot />
   </p>
 </template>
@@ -83,10 +84,10 @@ class PkInputFeedback extends StatelessWidget {
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(PkRadius.lg)),
         child: Row(children: [
           SvgPicture.asset(isError ? 'assets/wallet/x-circle.svg' : 'assets/wallet/check-circle.svg',
-            width: 18, height: 18),
+            width: 18, height: 18, colorFilter: ColorFilter.mode(fg, BlendMode.srcIn)),
           const SizedBox(width: 6),
           Expanded(child: Text(message, style: TextStyle(fontFamily: 'Manrope',
             fontWeight: FontWeight.w600, fontSize: 12, height: 1.415, color: fg))),

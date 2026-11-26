@@ -16,7 +16,7 @@ export const RC_ACCENT_COLORS = {
     ["accent-magenta-50",  "#FF85AE", "Tint 5"],
     ["accent-magenta-60",  "#FF719A", "Tint 6"],
     ["accent-magenta-70",  "#FF5D86", "Hover · btn hover"],
-    ["accent-magenta-80",  "#FF4972", "Brand primary"],
+    ["accent-magenta-80",  "#FF4972", "Accent"],
     ["accent-magenta-90",  "#FF355E", "Shade 1"],
     ["accent-magenta-100", "#ED214A", "Ink · deep shade"],
   ],
@@ -39,7 +39,7 @@ export const RC_ACCENT_COLORS = {
     ["accent-orange-20",  "#FBCC94", "Tint 2"],
     ["accent-orange-30",  "#FABB70", "Tint 3"],
     ["accent-orange-40",  "#F9AA4D", "Tint 4"],
-    ["accent-orange-50",  "#F89929", "Brand accent"],
+    ["accent-orange-50",  "#F89929", "Accent"],
     ["accent-orange-60",  "#CF8022", "Shade 1"],
     ["accent-orange-70",  "#A5661B", "Shade 2"],
     ["accent-orange-80",  "#7C4C14", "Shade 3"],
@@ -55,13 +55,14 @@ export const RC_ACCENT_GROUPS = [
 ];
 
 // Button spec — Figma node 350:702
-// Sizes:  Small 32px · Medium 40px · Large 48px · X-Large 56px
+// Sizes:  Small · Medium · Large · X-Large — all 56px tall; widths differ
+// Primary accent is Atomic Tangerine (shared with Parkway); the accent palettes are secondary.
 // Themes: Rectangular (4px radius) · Rounded (radius = height/2)
 export const RC_BTN = {
   height: 56,
   radius: 4,
   radiusRounded: 28,
-  font: "500 16px 'Noto Sans', sans-serif",
+  font: "500 16px Manrope, sans-serif",
   widths: { small: 168, medium: 187, large: 195, xlarge: "100%" },
   primary:   { default: "#F9956B", hover: "#FBBFA6", disabled: "#FDD5C4", textColor: "#121212" },
   secondary: { default: "#EFEFEF", hover: "#DDDDDD", disabled: "#FBFBFB", textColor: "#121212" },
@@ -80,8 +81,8 @@ export const RC_INPUT = {
   border: {
     default:  "#9ea2b3",
     focused:  "#3e414c",
-    error:    "#e62e2e",
-    success:  "#069952",
+    error:    "#CC0000",
+    success:  "#1A7431",
     disabled: "#9ea2b3",
   },
   background: {
@@ -96,14 +97,14 @@ export const RC_INPUT = {
     placeholder: "#838799",
     disabled:    "#838799",
     label:       "#141519",
-    labelError:  "#e62e2e",
+    labelError:  "#CC0000",
     helpText:    "#6b6f80",
-    errorMsg:    "#e62e2e",
+    errorMsg:    "#CC0000",
     charCount:   "#6b6f80",
     disabledLabel: "#9ea2b3",
   },
   font: {
-    family:          "'Noto Sans', sans-serif",
+    family:          "Manrope, sans-serif",
     inputSize:       "16px",
     inputWeight:     400,
     inputLineHeight: "24px",

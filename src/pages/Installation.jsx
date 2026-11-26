@@ -41,7 +41,7 @@ function Step({ n, title, children }) {
     <div style={{ display: "flex", gap: 16, marginTop: 22 }}>
       <span className="ph-stepnum">{String(n).padStart(2, "0")}</span>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <p style={{ font: "600 14px var(--pk-sans)", color: "var(--pk-text)", margin: "1px 0 4px" }}>{title}</p>
+        <p style={{ font: "600 14px var(--hub-sans)", color: "var(--hub-text)", margin: "1px 0 4px" }}>{title}</p>
         {children}
       </div>
     </div>
@@ -49,7 +49,7 @@ function Step({ n, title, children }) {
 }
 
 function StepText({ children }) {
-  return <p style={{ font: "400 13.5px/1.7 var(--pk-sans)", color: "var(--pk-text-muted)", margin: 0 }}>{children}</p>;
+  return <p style={{ font: "400 13.5px/1.7 var(--hub-sans)", color: "var(--hub-text-muted)", margin: 0 }}>{children}</p>;
 }
 
 export default function Installation({ fw, setFw }) {

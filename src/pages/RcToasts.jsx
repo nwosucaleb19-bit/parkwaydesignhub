@@ -8,7 +8,7 @@ import { Lead, SectionHeader, Tabs, CodeBlock, PreviewStage, ModeRow } from "../
 const TOAST_CONFIG = {
   success: {
     Icon: CheckCircle,
-    iconColor: "#069952",
+    iconColor: "#1A7431",
     textColor: "#292B33",
     message: "Receipt downloaded successfully",
     label: "Success",
@@ -60,7 +60,7 @@ const RC_REACT = `// RcToast.jsx — ReadyCash Toast (React)
 import { CheckCircle, XCircle } from "@phosphor-icons/react";
 
 const CONFIG = {
-  success: { Icon: CheckCircle, iconColor: "#069952", textColor: "#292B33" },
+  success: { Icon: CheckCircle, iconColor: "#1A7431", textColor: "#292B33" },
   error:   { Icon: XCircle,    iconColor: "#CC0000", textColor: "#292B33" },
   warning: { Icon: XCircle,    iconColor: "#CC0000", textColor: "#CC0000" },
 };
@@ -98,7 +98,7 @@ const props = defineProps({
 });
 
 const config = computed(() => ({
-  success: { icon: CheckCircle, iconColor: "#069952", textColor: "#292B33" },
+  success: { icon: CheckCircle, iconColor: "#1A7431", textColor: "#292B33" },
   error:   { icon: XCircle,    iconColor: "#CC0000", textColor: "#292B33" },
   warning: { icon: XCircle,    iconColor: "#CC0000", textColor: "#CC0000" },
 }[props.variant]));
@@ -143,7 +143,7 @@ class RcToast extends StatelessWidget {
   final String message;
 
   static const _iconColor = {
-    RcToastVariant.success: Color(0xFF069952),
+    RcToastVariant.success: Color(0xFF1A7431),
     RcToastVariant.error:   Color(0xFFCC0000),
     RcToastVariant.warning: Color(0xFFCC0000),
   };
@@ -212,7 +212,7 @@ const PROPS_ROWS = [
   ["role", '"status" | "alert"', "auto", "Set automatically: status for success, alert for error/warning. Override if needed."],
 ];
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 export default function RcToasts({ fw, setFw }) {
   const app = useTheme();
@@ -229,7 +229,7 @@ export default function RcToasts({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Switch the variant; the preview and snippet update together." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={{ ...ROW, borderBottom: 0 }}>
           <span className="ph-rowlabel">Variant</span>
@@ -262,7 +262,7 @@ export default function RcToasts({ fw, setFw }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 8 }}>
         {Object.entries(TOAST_CONFIG).map(([key, { label }]) => (
           <div key={key} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--pk-text-faint)" }}>{label}</span>
+            <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--hub-text-faint)" }}>{label}</span>
             <RcToastPreview variant={key} />
           </div>
         ))}

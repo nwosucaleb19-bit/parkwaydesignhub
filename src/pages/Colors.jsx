@@ -20,7 +20,7 @@ function Swatch({ name, hex, note, prefix }) {
     <button type="button" onClick={() => copyText(hex, setOk)} title="Click to copy hex" className="ph-swatch">
       <span
         className="ph-swatchchip"
-        style={{ background: hex, boxShadow: isNearWhite(hex) ? "inset 0 0 0 1px var(--pk-line)" : "none" }}
+        style={{ background: hex, boxShadow: isNearWhite(hex) ? "inset 0 0 0 1px var(--hub-line)" : "none" }}
         aria-hidden="true"
       />
       <span className="ph-swatchname">{prefix}{name}</span>

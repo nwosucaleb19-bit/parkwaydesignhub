@@ -23,15 +23,15 @@ export default function PkTextInput({
 
 /* parkway-input.css
 .pk-field { display: grid; gap: 6px; }
-.pk-field__label { font: 600 12px Manrope; color: var(--pk-label); }
+.pk-field__label { font: 500 12px/1.415 Manrope; color: var(--pk-label); }
 .pk-input { display: flex; align-items: center; gap: 8px; height: 45px;
-  padding: 0 16px; border: 1px solid var(--pk-border); border-radius: 8px;
-  background: var(--pk-field-bg); transition: border-color .15s ease; }
+  padding: 0 16px; border: 1px solid var(--pk-border); border-radius: var(--pk-radius-xs);
+  background: var(--pk-field-bg); transition: border-color var(--pk-duration-fast) var(--pk-ease); }
 .pk-input input { flex: 1; border: 0; outline: 0; background: none;
-  font: 400 14px Manrope; color: var(--pk-text); }
+  font: 400 12px/1.415 Manrope; color: var(--pk-text); }
 .pk-input input::placeholder { color: var(--pk-placeholder); }
 .pk-input__icon { display: flex; flex: none; color: var(--pk-text-muted); }
-.pk-input:focus-within { border-color: var(--pk-tangerine-01); box-shadow: 0 0 0 3px var(--pk-focus-ring); }
+.pk-input:focus-within { border-color: var(--pk-accent-line); box-shadow: 0 0 0 3px var(--pk-focus-ring); }
 .pk-input.is-error { border-color: var(--pk-error); }
 .pk-field__help { font: 400 12px Manrope; color: var(--pk-text-muted); }
 .pk-field__help.is-error { color: var(--pk-error); }
@@ -57,14 +57,15 @@ const model = defineModel();
 
 <style scoped>
 .pk-field { display: grid; gap: 6px; }
-.pk-field__label { font: 600 12px Manrope; color: var(--pk-label); }
+.pk-field__label { font: 500 12px/1.415 Manrope; color: var(--pk-label); }
 .pk-input { display: flex; align-items: center; gap: 8px; height: 45px;
-  padding: 0 16px; border: 1px solid var(--pk-border); border-radius: 8px;
-  background: var(--pk-field-bg); transition: border-color .15s ease; }
+  padding: 0 16px; border: 1px solid var(--pk-border); border-radius: var(--pk-radius-xs);
+  background: var(--pk-field-bg); transition: border-color var(--pk-duration-fast) var(--pk-ease); }
 .pk-input input { flex: 1; border: 0; outline: 0; background: none;
-  font: 400 14px Manrope; color: var(--pk-text); }
+  font: 400 12px/1.415 Manrope; color: var(--pk-text); }
+.pk-input input::placeholder { color: var(--pk-placeholder); }
 .pk-input__icon { display: flex; flex: none; color: var(--pk-text-muted); }
-.pk-input:focus-within { border-color: var(--pk-tangerine-01); box-shadow: 0 0 0 3px var(--pk-focus-ring); }
+.pk-input:focus-within { border-color: var(--pk-accent-line); box-shadow: 0 0 0 3px var(--pk-focus-ring); }
 .pk-input.is-error { border-color: var(--pk-error); }
 .pk-field__help { font: 400 12px Manrope; color: var(--pk-text-muted); }
 .pk-field__help.is-error { color: var(--pk-error); }
@@ -85,21 +86,22 @@ class PkTextInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final border = (Color c) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: c));
+      borderRadius: BorderRadius.circular(PkRadius.xs), borderSide: BorderSide(color: c));
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (label != null) Padding(
         padding: const EdgeInsets.only(bottom: 6),
         child: Text(label!, style: const TextStyle(
-          fontFamily: 'Manrope', fontWeight: FontWeight.w600,
-          fontSize: 12, color: PkColors.grey09))),
+          fontFamily: 'Manrope', fontWeight: FontWeight.w500,
+          fontSize: 12, height: 1.415, color: PkColors.grey09))),
       TextField(
         enabled: enabled,
+        style: const TextStyle(fontFamily: 'Manrope', fontSize: 12, height: 1.415),
         decoration: InputDecoration(
           hintText: hint, prefixIcon: prefixIcon, errorText: error,
           prefixIconColor: PkColors.grey08,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           enabledBorder: border(PkColors.grey04),
-          focusedBorder: border(PkColors.tangerine01),
+          focusedBorder: border((Theme.of(context).brightness == Brightness.dark ? PkSurfaceDark.accentLine : PkSurfaceLight.accentLine)),
           errorBorder: border(PkColors.error),
           helperText: helper,
         ),
@@ -141,7 +143,7 @@ export default function PkToast({ variant = "success", children }) {
 
 /* parkway-toast.css
 .pk-toast { display: flex; align-items: center; gap: 12px;
-  padding: 20px; border-radius: 10px; background: var(--pk-toast-bg);
+  padding: 20px; border-radius: var(--pk-radius-lg); background: var(--pk-toast-bg);
   font: 500 14px Manrope; color: var(--pk-white-01); }
 .pk-toast__icon { width: 24px; height: 24px; flex: none; border-radius: 50%; }
 .pk-toast--success .pk-toast__icon { background: var(--pk-success); }
@@ -162,7 +164,7 @@ defineProps({ variant: { type: String, default: "success" } }); // success | war
 
 <style scoped>
 .pk-toast { display: flex; align-items: center; gap: 12px; padding: 20px;
-  border-radius: 10px; background: var(--pk-toast-bg);
+  border-radius: var(--pk-radius-lg); background: var(--pk-toast-bg);
   font: 500 14px Manrope; color: var(--pk-white-01); }
 .pk-toast__icon { width: 24px; height: 24px; flex: none; border-radius: 50%; }
 .pk-toast--success .pk-toast__icon { background: var(--pk-success); }
@@ -186,7 +188,7 @@ class PkToast extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: PkColors.grey11, borderRadius: BorderRadius.circular(10)),
+        color: PkColors.grey11, borderRadius: BorderRadius.circular(PkRadius.lg)),
       child: Row(children: [
         Icon(ok ? Icons.sentiment_very_satisfied : Icons.error,
           color: ok ? PkColors.success : PkColors.error, size: 24),
@@ -221,9 +223,11 @@ export default function PkLink({ icon, iconRight, children, ...rest }) {
 
 /* parkway-link.css
 .pk-link { display: inline-flex; align-items: center; gap: 6px;
-  font: 600 14px Manrope; color: var(--pk-tangerine-01);
+  font: 600 14px Manrope; color: var(--pk-accent-text);
   text-decoration: none; cursor: pointer; }
-.pk-link:hover { color: var(--pk-tangerine-06); text-decoration: underline; }
+.pk-link:hover { color: var(--pk-accent-text-hover); text-decoration: underline; }
+.pk-link:active { color: var(--pk-accent-text-pressed); text-decoration: underline; }
+.pk-link[aria-disabled="true"] { color: var(--pk-tangerine-04); pointer-events: none; }
 .pk-link__icon { display: inline-flex; width: 14px; height: 14px; }
 */`;
 
@@ -242,8 +246,11 @@ defineProps({ iconRight: Boolean });
 
 <style scoped>
 .pk-link { display: inline-flex; align-items: center; gap: 6px;
-  font: 600 14px Manrope; color: var(--pk-tangerine-01); text-decoration: none; cursor: pointer; }
-.pk-link:hover { color: var(--pk-tangerine-06); text-decoration: underline; }
+  font: 600 14px Manrope; color: var(--pk-accent-text);
+  text-decoration: none; cursor: pointer; }
+.pk-link:hover { color: var(--pk-accent-text-hover); text-decoration: underline; }
+.pk-link:active { color: var(--pk-accent-text-pressed); text-decoration: underline; }
+.pk-link[aria-disabled="true"] { color: var(--pk-tangerine-04); pointer-events: none; }
 .pk-link__icon { display: inline-flex; width: 14px; height: 14px; }
 </style>`;
 
@@ -260,13 +267,16 @@ class PkLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Text(label, style: const TextStyle(
-      fontFamily: 'Manrope', fontWeight: FontWeight.w600,
-      fontSize: 14, color: PkColors.tangerine01));
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final color = onTap == null
+      ? PkColors.tangerine04
+      : (dark ? PkSurfaceDark.accentText : PkSurfaceLight.accentText);
+    final text = Text(label, style: TextStyle(
+      fontFamily: 'Manrope', fontWeight: FontWeight.w600, fontSize: 14, color: color));
     return InkWell(onTap: onTap, child: Row(mainAxisSize: MainAxisSize.min, children: [
-      if (icon != null && !iconRight) ...[Icon(icon, size: 14, color: PkColors.tangerine01), const SizedBox(width: 6)],
+      if (icon != null && !iconRight) ...[Icon(icon, size: 14, color: color), const SizedBox(width: 6)],
       text,
-      if (icon != null && iconRight) ...[const SizedBox(width: 6), Icon(icon, size: 14, color: PkColors.tangerine01)],
+      if (icon != null && iconRight) ...[const SizedBox(width: 6), Icon(icon, size: 14, color: color)],
     ]));
   }
 }`;
@@ -291,7 +301,7 @@ export default function PkBadge({ status = "success", children }) {
 
 /* parkway-badge.css
 .pk-badge { display: inline-flex; align-items: center; height: 22px;
-  padding: 0 10px; border-radius: 11px; font: 600 11px Manrope; }
+  padding: 0 10px; border-radius: var(--pk-radius-pill); font: 600 11px Manrope; }
 .pk-badge--success   { background: var(--pk-badge-success-bg); color: var(--pk-badge-success-fg); }
 .pk-badge--failed    { background: var(--pk-badge-failed-bg);  color: var(--pk-badge-failed-fg); }
 .pk-badge--pending   { background: var(--pk-badge-pending-bg); color: var(--pk-badge-pending-fg); }
@@ -309,7 +319,7 @@ defineProps({ status: { type: String, default: "success" } }); // success | fail
 
 <style scoped>
 .pk-badge { display: inline-flex; align-items: center; height: 22px;
-  padding: 0 10px; border-radius: 11px; font: 600 11px Manrope; }
+  padding: 0 10px; border-radius: var(--pk-radius-pill); font: 600 11px Manrope; }
 .pk-badge--success   { background: var(--pk-badge-success-bg); color: var(--pk-badge-success-fg); }
 .pk-badge--failed    { background: var(--pk-badge-failed-bg);  color: var(--pk-badge-failed-fg); }
 .pk-badge--pending   { background: var(--pk-badge-pending-bg); color: var(--pk-badge-pending-fg); }
@@ -327,23 +337,31 @@ class PkBadge extends StatelessWidget {
   final String label;
   final PkStatus status;
 
-  static const _bg = {
-    PkStatus.success: Color(0xFFE7F7EA), PkStatus.failed: Color(0xFFFDECEC),
-    PkStatus.pending: PkColors.buff04, PkStatus.alternate: PkColors.grey05,
-  };
-  static const _fg = {
-    PkStatus.success: Color(0xFF1F8A3B), PkStatus.failed: PkColors.error,
-    PkStatus.pending: PkColors.buff07, PkStatus.alternate: PkColors.grey09,
-  };
-
   @override
-  Widget build(BuildContext context) => Container(
-    height: 22, padding: const EdgeInsets.symmetric(horizontal: 10),
-    alignment: Alignment.center,
-    decoration: BoxDecoration(color: _bg[status], borderRadius: BorderRadius.circular(11)),
-    child: Text(label, style: TextStyle(fontFamily: 'Manrope',
-      fontWeight: FontWeight.w600, fontSize: 11, color: _fg[status])),
-  );
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final (bg, fg) = switch (status) {
+      PkStatus.success => dark
+        ? (PkSurfaceDark.badgeSuccessBg, PkSurfaceDark.success)
+        : (PkSurfaceLight.badgeSuccessBg, PkSurfaceLight.success),
+      PkStatus.failed => dark
+        ? (PkSurfaceDark.badgeFailedBg, PkSurfaceDark.error)
+        : (PkSurfaceLight.badgeFailedBg, PkSurfaceLight.error),
+      PkStatus.pending => dark
+        ? (PkSurfaceDark.badgePendingBg, PkSurfaceDark.badgePendingFg)
+        : (PkSurfaceLight.badgePendingBg, PkSurfaceLight.badgePendingFg),
+      PkStatus.alternate => dark
+        ? (PkSurfaceDark.badgeAltBg, PkSurfaceDark.badgeAltFg)
+        : (PkSurfaceLight.badgeAltBg, PkSurfaceLight.badgeAltFg),
+    };
+    return Container(
+      height: 22, padding: const EdgeInsets.symmetric(horizontal: 10),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(PkRadius.pill)),
+      child: Text(label, style: TextStyle(fontFamily: 'Manrope',
+        fontWeight: FontWeight.w600, fontSize: 11, color: fg)),
+    );
+  }
 }`;
 
 export function usageBadge(fw, status) {
@@ -365,14 +383,14 @@ export default function PkToggle({ checked, onChange, disabled, platform = "desk
 }
 
 /* parkway-toggle.css — desktop = pill, mobile = 8px radius
-.pk-toggle { width: 40px; height: 20px; border: 0; border-radius: 999px;
+.pk-toggle { width: 40px; height: 20px; border: 0; border-radius: var(--pk-radius-pill);
   padding: 2px; background: var(--pk-track-off); cursor: pointer;
-  transition: background .2s ease; }
-.pk-toggle--mobile { border-radius: 8px; }
+  transition: background var(--pk-duration-base) var(--pk-ease); }
+.pk-toggle--mobile { border-radius: var(--pk-radius-md); }
 .pk-toggle.is-on { background: var(--pk-tangerine-01); }
 .pk-toggle:disabled { background: var(--pk-tangerine-04); cursor: not-allowed; }
 .pk-toggle__knob { display: block; width: 16px; height: 16px; border-radius: 50%;
-  background: var(--pk-knob); transition: transform .2s ease; }
+  background: var(--pk-knob); transition: transform var(--pk-duration-base) var(--pk-ease); }
 .pk-toggle--mobile .pk-toggle__knob { border-radius: 5px; }
 .pk-toggle.is-on .pk-toggle__knob { transform: translateX(20px); }
 */`;
@@ -391,13 +409,13 @@ const model = defineModel({ type: Boolean });
 </template>
 
 <style scoped>
-.pk-toggle { width: 40px; height: 20px; border: 0; border-radius: 999px; padding: 2px;
-  background: var(--pk-track-off); cursor: pointer; transition: background .2s ease; }
-.pk-toggle--mobile { border-radius: 8px; }
+.pk-toggle { width: 40px; height: 20px; border: 0; border-radius: var(--pk-radius-pill); padding: 2px;
+  background: var(--pk-track-off); cursor: pointer; transition: background var(--pk-duration-base) var(--pk-ease); }
+.pk-toggle--mobile { border-radius: var(--pk-radius-md); }
 .pk-toggle.is-on { background: var(--pk-tangerine-01); }
 .pk-toggle:disabled { background: var(--pk-tangerine-04); cursor: not-allowed; }
 .pk-toggle__knob { display: block; width: 16px; height: 16px; border-radius: 50%;
-  background: var(--pk-knob); transition: transform .2s ease; }
+  background: var(--pk-knob); transition: transform var(--pk-duration-base) var(--pk-ease); }
 .pk-toggle--mobile .pk-toggle__knob { border-radius: 5px; }
 .pk-toggle.is-on .pk-toggle__knob { transform: translateX(20px); }
 </style>`;
@@ -445,14 +463,14 @@ export default function PkCheckbox({ checked, onChange, disabled, label }) {
 /* parkway-checkbox.css
 .pk-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .pk-check input { position: absolute; opacity: 0; }
-.pk-check__box { width: 20px; height: 20px; border-radius: 6px;
+.pk-check__box { width: 20px; height: 20px; border-radius: var(--pk-radius-sm);
   border: 1.5px solid var(--pk-border); background: var(--pk-field-bg);
-  transition: all .15s ease; }
+  transition: all var(--pk-duration-fast) var(--pk-ease); }
 .pk-check input:checked + .pk-check__box { background: var(--pk-tangerine-01);
   border-color: var(--pk-tangerine-01);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.5l3 3 6-6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-size: contain; }
-.pk-check input:focus-visible + .pk-check__box { outline: 2px solid var(--pk-tangerine-01); outline-offset: 2px; }
+.pk-check input:focus-visible + .pk-check__box { outline: 2px solid var(--pk-accent-line); outline-offset: 2px; }
 */`;
 
 export const vueCheckbox = `<!-- PkCheckbox.vue — Parkway Wallet -->
@@ -472,8 +490,8 @@ const model = defineModel({ type: Boolean });
 <style scoped>
 .pk-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .pk-check input { position: absolute; opacity: 0; }
-.pk-check__box { width: 20px; height: 20px; border-radius: 6px;
-  border: 1.5px solid var(--pk-border); background: var(--pk-field-bg); transition: all .15s ease; }
+.pk-check__box { width: 20px; height: 20px; border-radius: var(--pk-radius-sm);
+  border: 1.5px solid var(--pk-border); background: var(--pk-field-bg); transition: all var(--pk-duration-fast) var(--pk-ease); }
 .pk-check input:checked + .pk-check__box { background: var(--pk-tangerine-01);
   border-color: var(--pk-tangerine-01);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.5l3 3 6-6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -494,7 +512,7 @@ class PkCheckbox extends StatelessWidget {
     value: value, onChanged: onChanged,
     activeColor: PkColors.tangerine01,
     side: const BorderSide(color: PkColors.grey04, width: 1.5),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PkRadius.sm)),
   );
 }`;
 
@@ -820,34 +838,21 @@ export function PkTransactionStatus({ value = 'successful', onChange }) {
 }
 
 /* parkway-transaction-filters.css
-
-── Tokens (swap for dark mode) ──
-:root {
-  --pk-filter-type-bg:    #F0F0F0;
-  --pk-filter-type-text:  #121212;
-  --pk-filter-stat-bg:    #FBFBFB;
-  --pk-filter-stat-text:  #C6C6C6;
-}
-[data-theme="dark"], .dark {
-  --pk-filter-type-bg:    #242424;
-  --pk-filter-type-text:  #FFFFFF;
-  --pk-filter-stat-bg:    #1F1F1F;
-  --pk-filter-stat-text:  #FFFFFF;
-}
+   Uses --pk-filter-* from parkway-tokens.css (they flip in dark mode). */
 
 .pk-filter-group { display: flex; flex-direction: column; gap: 15px; width: 100%; }
-.pk-filter-group__label { font: 400 12px/1 Manrope, sans-serif; color: #999; }
+.pk-filter-group__label { font: 400 12px/1 Manrope, sans-serif; color: var(--pk-label); }
 .pk-filter-group__row { display: flex; gap: 16px; }
 .pk-filter-group__row.is-fluid { width: 100%; }
 
 .pk-filter-btn {
   height: 38px; width: 101px; padding: 0 24px;
-  border-radius: 8px; border: 2px solid transparent;
+  border-radius: var(--pk-radius-md); border: 2px solid transparent;
   background: var(--pk-filter-stat-bg);
   font: 600 12px/1 Manrope, sans-serif;
   color: var(--pk-filter-stat-text);
   cursor: pointer;
-  transition: border-color .15s ease, color .15s ease, background .15s ease;
+  transition: border-color var(--pk-duration-fast) var(--pk-ease), color var(--pk-duration-fast) var(--pk-ease), background var(--pk-duration-fast) var(--pk-ease);
 }
 .pk-filter-btn.is-fluid {
   flex: 1 0 0; width: auto;
@@ -855,9 +860,9 @@ export function PkTransactionStatus({ value = 'successful', onChange }) {
   color: var(--pk-filter-type-text);
 }
 .pk-filter-btn.is-active {
-  border-color: var(--pk-tangerine-01);
+  border-color: var(--pk-accent-line);
   background: transparent;
-  color: var(--pk-tangerine-01);
+  color: var(--pk-accent-text);
 }
 */`;
 
@@ -912,54 +917,27 @@ const TX_STATUSES = [
   </div>
 </template>
 
-<!-- Tokens are global on purpose — :root inside <style scoped> would never match. -->
-<style>
-:root {
-  --pk-filter-type-bg: #F0F0F0; --pk-filter-type-text: #121212;
-  --pk-filter-stat-bg: #FBFBFB; --pk-filter-stat-text: #C6C6C6;
-}
-:root[data-theme="dark"] {
-  --pk-filter-type-bg: #242424; --pk-filter-type-text: #FFFFFF;
-  --pk-filter-stat-bg: #1F1F1F; --pk-filter-stat-text: #FFFFFF;
-}
-</style>
-
+<!-- --pk-filter-* tokens come from parkway-tokens.css (global, flip in dark mode). -->
 <style scoped>
 .pk-filters { display: flex; flex-direction: column; gap: 24px; width: 100%; }
 .pk-filter-group { display: flex; flex-direction: column; gap: 15px; }
-.pk-filter-group__label { font: 400 12px/1 Manrope, sans-serif; color: #999; }
+.pk-filter-group__label { font: 400 12px/1 Manrope, sans-serif; color: var(--pk-label); }
 .pk-filter-group__row { display: flex; gap: 16px; }
 .pk-filter-group__row.is-fluid { width: 100%; }
 .pk-filter-btn {
-  height: 38px; width: 101px; padding: 0 24px; border-radius: 8px;
+  height: 38px; width: 101px; padding: 0 24px; border-radius: var(--pk-radius-md);
   border: 2px solid transparent;
   background: var(--pk-filter-stat-bg); color: var(--pk-filter-stat-text);
   font: 600 12px/1 Manrope, sans-serif; cursor: pointer;
-  transition: border-color .15s, color .15s, background .15s;
+  transition: border-color var(--pk-duration-fast), color var(--pk-duration-fast), background var(--pk-duration-fast);
 }
 .pk-filter-btn.is-fluid { flex: 1 0 0; width: auto; background: var(--pk-filter-type-bg); color: var(--pk-filter-type-text); }
-.pk-filter-btn.is-active { border-color: var(--pk-tangerine-01); background: transparent; color: var(--pk-tangerine-01); }
+.pk-filter-btn.is-active { border-color: var(--pk-accent-line); background: transparent; color: var(--pk-accent-text); }
 </style>`;
 
 export const flutterTransactionStatus = `// pk_transaction_filters.dart — Parkway Wallet
 import 'package:flutter/material.dart';
 import 'parkway_tokens.dart';
-
-// ── Tokens ──────────────────────────────────────────────────────────────
-class _FilterTokens {
-  final Color inactiveBg;
-  final Color inactiveText;
-  const _FilterTokens({ required this.inactiveBg, required this.inactiveText });
-}
-
-const _light = (
-  type:   _FilterTokens(inactiveBg: Color(0xFFF0F0F0), inactiveText: Color(0xFF121212)),
-  status: _FilterTokens(inactiveBg: Color(0xFFFBFBFB), inactiveText: Color(0xFFC6C6C6)),
-);
-const _dark = (
-  type:   _FilterTokens(inactiveBg: Color(0xFF242424), inactiveText: Color(0xFFFFFFFF)),
-  status: _FilterTokens(inactiveBg: Color(0xFF1F1F1F), inactiveText: Color(0xFFFFFFFF)),
-);
 
 // ── PkFilterGroup ────────────────────────────────────────────────────────
 class PkFilterGroup extends StatelessWidget {
@@ -982,11 +960,18 @@ class PkFilterGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tok = dark ? (fluid ? _dark.type : _dark.status) : (fluid ? _light.type : _light.status);
+    final inactiveBg = fluid
+      ? (dark ? PkSurfaceDark.filterTypeBg : PkSurfaceLight.filterTypeBg)
+      : (dark ? PkSurfaceDark.filterStatBg : PkSurfaceLight.filterStatBg);
+    final inactiveText = fluid
+      ? (dark ? PkSurfaceDark.filterTypeText : PkSurfaceLight.filterTypeText)
+      : (dark ? PkSurfaceDark.filterStatText : PkSurfaceLight.filterStatText);
+    final activeText = dark ? PkSurfaceDark.accentText : PkSurfaceLight.accentText;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontFamily: 'Manrope', fontSize: 12, color: Color(0xFF999999))),
+        Text(label, style: TextStyle(fontFamily: 'Manrope', fontSize: 12,
+          color: dark ? PkSurfaceDark.label : PkSurfaceLight.label)),
         const SizedBox(height: 15),
         Row(children: options.map(((String, String) opt) {
           final active = opt.\$1 == value;
@@ -997,22 +982,22 @@ class PkFilterGroup extends StatelessWidget {
               child: GestureDetector(
                 onTap: () => onChanged(opt.\$1),
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 150),
+                  duration: PkMotion.fast,
                   height: 38,
                   width: fluid ? double.infinity : 101,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: active ? Colors.transparent : tok.inactiveBg,
-                    borderRadius: BorderRadius.circular(8),
+                    color: active ? Colors.transparent : inactiveBg,
+                    borderRadius: BorderRadius.circular(PkRadius.md),
                     border: Border.all(
-                      color: active ? PkColors.tangerine01 : Colors.transparent,
+                      color: active ? (dark ? PkSurfaceDark.accentLine : PkSurfaceLight.accentLine) : Colors.transparent,
                       width: 2,
                     ),
                   ),
                   child: Text(opt.\$2,
                     style: TextStyle(
                       fontFamily: 'Manrope', fontWeight: FontWeight.w600, fontSize: 12,
-                      color: active ? PkColors.tangerine01 : tok.inactiveText,
+                      color: active ? activeText : inactiveText,
                     ),
                   ),
                 ),
@@ -1058,35 +1043,23 @@ export default function PkTabsToggle({ tabs = [], value, onChange }) {
 }
 
 /* parkway-tabs-toggle.css
-
-:root {
-  --pk-tabs-toggle-bg:          #F9F9F9;
-  --pk-tabs-toggle-pill-bg:     #FFFFFF;
-  --pk-tabs-toggle-pill-border: #FDD5C4;
-  --pk-tabs-toggle-text:        #000000;
-}
-[data-theme="dark"] {
-  --pk-tabs-toggle-bg:          #242424;
-  --pk-tabs-toggle-pill-bg:     #242424;
-  --pk-tabs-toggle-pill-border: #F9956B;
-  --pk-tabs-toggle-text:        #FFFFFF;
-}
+   Uses --pk-tabs-toggle-* from parkway-tokens.css (they flip in dark mode).
 
 .pk-tabs-toggle {
   position: relative; display: flex;
   width: 343px; height: 48px;
   background: var(--pk-tabs-toggle-bg);
-  border-radius: 40px; padding: 4px; gap: 15px;
+  border-radius: var(--pk-radius-pill); padding: 4px; gap: 15px;
 }
 .pk-tabs-toggle__pill {
   position: absolute; top: 4px; left: 4px;
-  width: 160px; height: 40px; border-radius: 20px;
+  width: 160px; height: 40px; border-radius: var(--pk-radius-pill);
   background: var(--pk-tabs-toggle-pill-bg);
   border: 1px solid var(--pk-tabs-toggle-pill-border);
-  transition: transform .2s ease; pointer-events: none;
+  transition: transform var(--pk-duration-base) var(--pk-ease); pointer-events: none;
 }
 .pk-tabs-toggle__btn {
-  flex: 0 0 160px; height: 40px; border-radius: 20px;
+  flex: 0 0 160px; height: 40px; border-radius: var(--pk-radius-pill);
   border: 0; background: transparent; position: relative; z-index: 1;
   font: 600 14px/1 Manrope, sans-serif;
   color: var(--pk-tabs-toggle-text);
@@ -1119,38 +1092,24 @@ const idx = computed(() => props.tabs.findIndex(([k]) => k === props.modelValue)
   </div>
 </template>
 
-<!-- Tokens are global on purpose — :root inside <style scoped> would never match. -->
-<style>
-:root {
-  --pk-tabs-toggle-bg:          #F9F9F9;
-  --pk-tabs-toggle-pill-bg:     #FFFFFF;
-  --pk-tabs-toggle-pill-border: #FDD5C4;
-  --pk-tabs-toggle-text:        #000000;
-}
-:root[data-theme="dark"] {
-  --pk-tabs-toggle-bg:          #242424;
-  --pk-tabs-toggle-pill-bg:     #242424;
-  --pk-tabs-toggle-pill-border: #F9956B;
-  --pk-tabs-toggle-text:        #FFFFFF;
-}
-</style>
+<!-- --pk-tabs-toggle-* tokens come from parkway-tokens.css (global, flip in dark mode). -->
 
 <style scoped>
 .pk-tabs-toggle {
   position: relative; display: flex;
   width: 343px; height: 48px;
   background: var(--pk-tabs-toggle-bg);
-  border-radius: 40px; padding: 4px; gap: 15px;
+  border-radius: var(--pk-radius-pill); padding: 4px; gap: 15px;
 }
 .pk-tabs-toggle__pill {
   position: absolute; top: 4px; left: 4px;
-  width: 160px; height: 40px; border-radius: 20px;
+  width: 160px; height: 40px; border-radius: var(--pk-radius-pill);
   background: var(--pk-tabs-toggle-pill-bg);
   border: 1px solid var(--pk-tabs-toggle-pill-border);
-  transition: transform .2s ease; pointer-events: none;
+  transition: transform var(--pk-duration-base) var(--pk-ease); pointer-events: none;
 }
 .pk-tabs-toggle__btn {
-  flex: 0 0 160px; height: 40px; border-radius: 20px;
+  flex: 0 0 160px; height: 40px; border-radius: var(--pk-radius-pill);
   border: 0; background: transparent; position: relative; z-index: 1;
   font: 600 14px/1 Manrope, sans-serif;
   color: var(--pk-tabs-toggle-text);
@@ -1177,25 +1136,25 @@ class PkTabsToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final containerBg   = dark ? const Color(0xFF242424) : const Color(0xFFF9F9F9);
-    final pillBg        = dark ? const Color(0xFF242424) : Colors.white;
-    final pillBorder    = dark ? PkColors.tangerine01    : PkColors.tangerine04;
-    final textColor     = dark ? Colors.white            : Colors.black;
+    final containerBg   = dark ? PkSurfaceDark.tabsToggleBg         : PkSurfaceLight.tabsToggleBg;
+    final pillBg        = dark ? PkSurfaceDark.tabsTogglePillBg     : PkSurfaceLight.tabsTogglePillBg;
+    final pillBorder    = dark ? PkSurfaceDark.tabsTogglePillBorder : PkSurfaceLight.tabsTogglePillBorder;
+    final textColor     = dark ? PkSurfaceDark.tabsToggleText       : PkSurfaceLight.tabsToggleText;
 
     final idx = tabs.indexWhere((t) => t.\$1 == value);
     return Container(
       width: 343, height: 48,
-      decoration: BoxDecoration(color: containerBg, borderRadius: BorderRadius.circular(40)),
+      decoration: BoxDecoration(color: containerBg, borderRadius: BorderRadius.circular(PkRadius.pill)),
       padding: const EdgeInsets.all(4),
       child: Stack(children: [
         AnimatedPositioned(
-          duration: const Duration(milliseconds: 200),
+          duration: PkMotion.base,
           curve: Curves.easeInOut,
           left: idx * 175.0, top: 0, bottom: 0, width: 160,
           child: Container(
             decoration: BoxDecoration(
               color: pillBg,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(PkRadius.pill),
               border: Border.all(color: pillBorder),
             ),
           ),
@@ -1276,21 +1235,21 @@ export function PkRadioGroup({ name, options = [], value, onChange }) {
 .pk-radio__control {
   flex-shrink: 0;
   width: 20px; height: 20px; border-radius: 50%;
-  border: 1.5px solid #C6C6C6; background: #fff;
+  border: 1.5px solid var(--pk-grey-03); background: var(--pk-field-bg);
   box-sizing: border-box;
-  transition: border-color .15s ease, box-shadow .15s ease;
+  transition: border-color var(--pk-duration-fast) var(--pk-ease), box-shadow var(--pk-duration-fast) var(--pk-ease);
   display: flex; align-items: center; justify-content: center;
 }
 .pk-radio__input:checked + .pk-radio__control {
-  border-color: var(--pk-tangerine-01);
-  box-shadow: inset 0 0 0 4px var(--pk-tangerine-01);
+  border-color: var(--pk-accent-line);
+  box-shadow: inset 0 0 0 4px var(--pk-accent-line);
 }
-.pk-radio.is-disabled .pk-radio__control { border-color: #BBBBBB; }
+.pk-radio.is-disabled .pk-radio__control { border-color: var(--pk-grey-07); }
 .pk-radio.is-disabled .pk-radio__input:checked + .pk-radio__control {
-  border-color: #BBBBBB; box-shadow: inset 0 0 0 4px #BBBBBB;
+  border-color: var(--pk-grey-07); box-shadow: inset 0 0 0 4px var(--pk-grey-07);
 }
-.pk-radio__label { font: 500 14px/1 Manrope, sans-serif; color: #121212; }
-.pk-radio.is-disabled .pk-radio__label { color: #BBBBBB; }
+.pk-radio__label { font: 500 14px/1 Manrope, sans-serif; color: var(--pk-text); }
+.pk-radio.is-disabled .pk-radio__label { color: var(--pk-grey-07); }
 
 .pk-radio-group { display: flex; flex-direction: column; gap: 16px; }
 */`;
@@ -1334,19 +1293,19 @@ const emit = defineEmits(['update:modelValue']);
 .pk-radio__input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
 .pk-radio__control {
   flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
-  border: 1.5px solid #C6C6C6; background: #fff; box-sizing: border-box;
-  transition: border-color .15s ease, box-shadow .15s ease;
+  border: 1.5px solid var(--pk-grey-03); background: var(--pk-field-bg); box-sizing: border-box;
+  transition: border-color var(--pk-duration-fast) var(--pk-ease), box-shadow var(--pk-duration-fast) var(--pk-ease);
 }
 .pk-radio__input:checked + .pk-radio__control {
-  border-color: var(--pk-tangerine-01);
-  box-shadow: inset 0 0 0 4px var(--pk-tangerine-01);
+  border-color: var(--pk-accent-line);
+  box-shadow: inset 0 0 0 4px var(--pk-accent-line);
 }
-.pk-radio.is-disabled .pk-radio__control { border-color: #BBBBBB; }
+.pk-radio.is-disabled .pk-radio__control { border-color: var(--pk-grey-07); }
 .pk-radio.is-disabled .pk-radio__input:checked + .pk-radio__control {
-  border-color: #BBBBBB; box-shadow: inset 0 0 0 4px #BBBBBB;
+  border-color: var(--pk-grey-07); box-shadow: inset 0 0 0 4px var(--pk-grey-07);
 }
-.pk-radio__label { font: 500 14px/1 Manrope, sans-serif; color: #121212; }
-.pk-radio.is-disabled .pk-radio__label { color: #BBBBBB; }
+.pk-radio__label { font: 500 14px/1 Manrope, sans-serif; color: var(--pk-text); }
+.pk-radio.is-disabled .pk-radio__label { color: var(--pk-grey-07); }
 .pk-radio-group { display: flex; flex-direction: column; gap: 16px; }
 </style>`;
 
@@ -1399,8 +1358,8 @@ class _PkRadioTile<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ringColor = option.disabled
-        ? const Color(0xFFBBBBBB)
-        : selected ? PkColors.tangerine01 : const Color(0xFFC6C6C6);
+        ? PkColors.grey07
+        : selected ? (Theme.of(context).brightness == Brightness.dark ? PkSurfaceDark.accentLine : PkSurfaceLight.accentLine) : PkColors.grey03;
     return GestureDetector(
       onTap: onTap,
       child: Row(
@@ -1424,7 +1383,8 @@ class _PkRadioTile<T> extends StatelessWidget {
           Text(option.label,
             style: TextStyle(
               fontFamily: 'Manrope', fontWeight: FontWeight.w500, fontSize: 14,
-              color: option.disabled ? const Color(0xFFBBBBBB) : const Color(0xFF121212),
+              color: option.disabled ? PkColors.grey07
+                : (Theme.of(context).brightness == Brightness.dark ? PkSurfaceDark.text : PkSurfaceLight.text),
             ),
           ),
         ],

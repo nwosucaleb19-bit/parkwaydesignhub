@@ -5,7 +5,7 @@ import { Lead, SectionHeader, Tabs, CodeBlock, PreviewStage, ModeRow } from "../
 import { CurrencyNgn } from "../iconography/index.js";
 import { reactTextInput, vueTextInput, flutterTextInput, usageTextInput } from "../snippets/wallet.js";
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 function InfoDot() {
   return (
@@ -52,7 +52,7 @@ const STATES = [
 ];
 
 const PROPS_ROWS = [
-  ["label", "string", "—", "Field label set in Manrope SemiBold 12."],
+  ["label", "string", "—", "Field label set in Manrope Medium 12."],
   ["placeholder", "string", "—", "Grey-02 placeholder; ends with the example pattern where useful."],
   ["helper", "string", "—", "Muted helper line under the field (e.g. limits)."],
   ["error", "string", "—", "Error message; turns the border and helper red, sets aria-invalid."],
@@ -69,10 +69,10 @@ export default function TextInput({ fw, setFw }) {
   const label = { react: "PkTextInput.jsx + parkway-input.css", vue: "PkTextInput.vue", flutter: "pk_text_input.dart" };
   return (
     <>
-      <Lead>A real, focusable field — click in and type. 45px, 8px radius; the border and a light ring turn tangerine on focus.</Lead>
+      <Lead>A real, focusable field — click in and type. 45px tall, 4px radius, Manrope 12px text with a Medium label (per Figma 31764:10117); the border and a light ring turn tangerine on focus.</Lead>
 
       <SectionHeader label="Playground" desc="Adjust the controls; the preview and snippet update together." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">Add-on</span>

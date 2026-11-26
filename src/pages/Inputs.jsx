@@ -109,11 +109,11 @@ const STATE_TOKENS = [
   { state: "Disabled", border: RC_INPUT.border.disabled, bgFilled: RC_INPUT.background.filledDefault,  bgOutline: "transparent" },
 ];
 
-const CHIP = { display: "flex", alignItems: "center", gap: 8, padding: "8px 0", borderBottom: "1px solid var(--pk-line-soft)" };
+const CHIP = { display: "flex", alignItems: "center", gap: 8, padding: "8px 0", borderBottom: "1px solid var(--hub-line-soft)" };
 const DOT  = (color, border) => ({
   width: 16, height: 16, borderRadius: "50%", flexShrink: 0,
   background: color,
-  boxShadow: border ? `inset 0 0 0 1px var(--pk-line)` : "none",
+  boxShadow: border ? `inset 0 0 0 1px var(--hub-line)` : "none",
 });
 
 const PROPS_ROWS = [
@@ -127,7 +127,7 @@ const PROPS_ROWS = [
   ["leadingIcon", "ReactNode / Widget",                               "—",           "Icon or glyph rendered inside the left edge of the field."],
 ];
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 export default function Inputs({ fw, setFw }) {
   const app = useTheme();
@@ -152,7 +152,7 @@ export default function Inputs({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Switch theme and state; the live field and snippet update together." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">Theme</span>
@@ -169,8 +169,8 @@ export default function Inputs({ fw, setFw }) {
       </PreviewStage>
 
       <SectionHeader label="State tokens" />
-      <div style={{ borderRadius: 10, border: "1px solid var(--pk-line)", overflow: "hidden", marginTop: 8 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "100px 1fr 1fr", padding: "10px 16px", background: "var(--pk-surface-raised)", borderBottom: "1px solid var(--pk-line)" }}>
+      <div style={{ borderRadius: 10, border: "1px solid var(--hub-line)", overflow: "hidden", marginTop: 8 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "100px 1fr 1fr", padding: "10px 16px", background: "var(--hub-raised)", borderBottom: "1px solid var(--hub-line)" }}>
           <span className="ph-rowlabel" style={{ fontWeight: 600 }}>State</span>
           <span className="ph-rowlabel" style={{ fontWeight: 600 }}>Border</span>
           <span className="ph-rowlabel" style={{ fontWeight: 600 }}>Background (Filled)</span>
@@ -178,14 +178,14 @@ export default function Inputs({ fw, setFw }) {
         {STATE_TOKENS.map(({ state: s, border, bgFilled }) => {
           const nearWhite = bgFilled === "transparent" || bgFilled === RC_INPUT.background.filledDefault || bgFilled === RC_INPUT.background.filledFocused;
           return (
-            <div key={s} style={{ display: "grid", gridTemplateColumns: "100px 1fr 1fr", padding: "10px 16px", borderBottom: "1px solid var(--pk-line-soft)", alignItems: "center" }}>
+            <div key={s} style={{ display: "grid", gridTemplateColumns: "100px 1fr 1fr", padding: "10px 16px", borderBottom: "1px solid var(--hub-line-soft)", alignItems: "center" }}>
               <span className="ph-rowlabel">{s}</span>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={DOT(border, false)} />
                 <code style={{ fontSize: 12 }}>{border}</code>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ ...DOT(bgFilled === "transparent" ? "var(--pk-surface)" : bgFilled, nearWhite), border: "1px solid var(--pk-line)" }} />
+                <span style={{ ...DOT(bgFilled === "transparent" ? "var(--pk-surface)" : bgFilled, nearWhite), border: "1px solid var(--hub-line)" }} />
                 <code style={{ fontSize: 12 }}>{bgFilled}</code>
               </div>
             </div>

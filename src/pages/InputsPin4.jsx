@@ -92,7 +92,7 @@ export default function RcPinInput({
   const arr  = value.padEnd(digits, "").split("").slice(0, digits);
   const disabled = state === "disabled";
 
-  const BORDER = { idle: "#9ea2b3", error: "#e62e2e", success: "#069952", disabled: "#9ea2b3" };
+  const BORDER = { idle: "#9ea2b3", error: "#CC0000", success: "#1A7431", disabled: "#9ea2b3" };
   const BG     = { error: "rgba(255,230,230,0.6)", success: "rgba(230,255,243,0.6)" };
 
   const handleKey = (e, i) => {
@@ -118,7 +118,7 @@ export default function RcPinInput({
             width: 56, height: 64, textAlign: "center", fontSize: 22,
             border: \`1px solid \${BORDER[state]}\`, borderRadius: 4,
             background: BG[state] || "transparent",
-            fontFamily: "'Noto Sans', sans-serif", color: "#141519", outline: "none",
+            fontFamily: "Manrope, sans-serif", color: "#141519", outline: "none",
             opacity: disabled ? 0.5 : 1,
           }}
         />
@@ -146,7 +146,7 @@ const PROPS_ROWS = [
   ["state",       '"idle" | "error" | "success" | "disabled"', '"idle"', "Controls border colour and background tint."],
 ];
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 export default function InputsPin4({ fw, setFw }) {
   const app = useTheme();
@@ -166,7 +166,7 @@ export default function InputsPin4({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={{ ...ROW, borderBottom: 0 }}>
           <span className="ph-rowlabel">State</span>
@@ -181,10 +181,10 @@ export default function InputsPin4({ fw, setFw }) {
       <SectionHeader label="State tokens — border colour" />
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
         {Object.entries(BOX_BORDER).map(([s, color]) => (
-          <div key={s} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, border: "1px solid var(--pk-line)", background: "var(--pk-surface-raised)" }}>
+          <div key={s} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, border: "1px solid var(--hub-line)", background: "var(--hub-raised)" }}>
             <span style={{ width: 14, height: 14, borderRadius: "50%", background: color, flexShrink: 0 }} />
             <span className="ph-rowlabel" style={{ textTransform: "capitalize" }}>{s}</span>
-            <code style={{ fontSize: 12, color: "var(--pk-text-faint)" }}>{color}</code>
+            <code style={{ fontSize: 12, color: "var(--hub-text-faint)" }}>{color}</code>
           </div>
         ))}
       </div>
@@ -203,6 +203,25 @@ export default function InputsPin4({ fw, setFw }) {
             ))}
           </tbody>
         </table>
+      </div>
+      <SectionHeader label="Usage guidelines" />
+      <div className="ph-guidance">
+        <div>
+          <p className="ph-guidehead"><span className="ph-dot ok" aria-hidden="true" />Do</p>
+          <ul className="ph-guidelist">
+            <li>Use 4 digits for transaction authorisation; use the 6-digit PIN for sign-in.</li>
+            <li>Auto-advance focus to the next box and mask each digit immediately.</li>
+            <li>Show one error message below the row, then clear the boxes so the user can retry.</li>
+          </ul>
+        </div>
+        <div>
+          <p className="ph-guidehead"><span className="ph-dot err" aria-hidden="true" />Don't</p>
+          <ul className="ph-guidelist">
+            <li>Don't allow non-numeric input — restrict to digits only.</li>
+            <li>Don't reveal the digits when the field is focused again.</li>
+            <li>Don't mix 4- and 6-digit PINs in the same flow.</li>
+          </ul>
+        </div>
       </div>
     </>
   );

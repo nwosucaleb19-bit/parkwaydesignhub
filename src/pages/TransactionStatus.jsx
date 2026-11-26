@@ -32,10 +32,10 @@ function FilterBtn({ label, active, inactiveBg, inactiveText, fluid, onClick }) 
         height: 38,
         padding: "0 16px",
         borderRadius: 8,
-        border: active ? "2px solid #F9956B" : "2px solid transparent",
+        border: active ? "2px solid var(--pk-accent-line)" : "2px solid transparent",
         background: active ? "transparent" : inactiveBg,
         font: "600 12px/1 Manrope, sans-serif",
-        color: active ? "#F9956B" : inactiveText,
+        color: active ? "var(--pk-accent-text)" : inactiveText,
         cursor: "pointer",
         transition: "border-color .15s ease, color .15s ease, background .15s ease",
         whiteSpace: "nowrap",
@@ -103,7 +103,7 @@ export default function TransactionStatus({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Toggle the filters, or switch the preview between light and dark." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} divider={false} />
       </div>
 

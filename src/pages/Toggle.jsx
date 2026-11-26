@@ -60,9 +60,9 @@ export default function Toggle({ fw, setFw }) {
       <Lead>40×20 switch. Grey track when off, Tangerine-01 when on, 16px white knob. Desktop is a pill; mobile uses an 8px radius. The preview is interactive.</Lead>
 
       <SectionHeader label="Playground" desc="Toggle it directly, or force a state below." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
-        <div style={{ ...ROW, borderBottom: "1px solid var(--pk-line-soft)" }}>
+        <div style={{ ...ROW, borderBottom: "1px solid var(--hub-line-soft)" }}>
           <span className="ph-rowlabel">State</span>
           <Tabs small value={state} onChange={setState} label="State" items={STATES.map(([k, n]) => [k, n])} />
         </div>

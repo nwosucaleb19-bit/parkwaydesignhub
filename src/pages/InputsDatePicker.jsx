@@ -6,8 +6,8 @@ import { useTheme } from "../theme.jsx";
 import { Lead, SectionHeader, Tabs, CodeBlock, PreviewStage, ModeRow } from "../components/primitives.jsx";
 
 // ── Design tokens ────────────────────────────────────────────────────────────
-const ACCENT     = "var(--pk-accent)";        // #F9956B tangerine
-const ACCENT_SFT = "var(--pk-accent-soft)";   // #FEF1EA
+const ACCENT     = "var(--hub-accent)";        // #F9956B tangerine
+const ACCENT_SFT = "var(--hub-accent-soft)";   // #FEF1EA
 const DAYS       = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS     = ["January","February","March","April","May","June",
                     "July","August","September","October","November","December"];
@@ -446,7 +446,7 @@ const PROPS_ROWS = [
   ["initialDate", "Date | null", "today", "Sets the initial month view and the pre-selected date (Flutter only)."],
 ];
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 export default function InputsDatePicker({ fw, setFw }) {
   const app = useTheme();
@@ -461,7 +461,7 @@ export default function InputsDatePicker({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Click any date to select it. Use the chevrons to change the month." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} divider={false} />
       </div>
       <PreviewStage mode={mode} stageStyle={{ minHeight: 440, display: "flex", alignItems: "flex-start", justifyContent: "center", paddingTop: 24, paddingBottom: 24, overflow: "visible" }}>

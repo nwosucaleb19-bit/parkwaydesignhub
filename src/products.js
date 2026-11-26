@@ -95,10 +95,10 @@ export const PRODUCTS = [
             page: "colors",
             node: "350:28550",
             status: "live",
-            count: 66,
+            count: 67,
             children: [
               { label: "Primary — Atomic Tangerine", count: 9, anchor: "tangerine" },
-              { label: "Secondary — Rich Grey & White", count: 13, anchor: "grey" },
+              { label: "Secondary — Rich Grey & White", count: 14, anchor: "grey" },
               { label: "Alternative — Buff", count: 9, anchor: "buff" },
               { label: "Messaging", count: 2, anchor: "messaging" },
               { label: "Accent — Magenta", count: 11, anchor: "accent-magenta" },
@@ -150,6 +150,6 @@ export const linkTo = (productId, pageId) => `#/${productId}/${pageId}`;
 export function applyAccent(product) {
   const a = (product && product.accent) || NEUTRAL_ACCENT;
   const s = document.documentElement.style;
-  s.setProperty("--pk-accent", a.base);
-  s.setProperty("--pk-accent-hover", a.hover);
+  s.setProperty("--hub-accent", a.base);
+  s.setProperty("--hub-accent-hover", a.hover);
 }

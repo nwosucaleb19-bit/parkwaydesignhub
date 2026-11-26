@@ -44,6 +44,7 @@ export const COLORS = {
     ["grey-10", "#1F1F1F", "Shade"],
     ["grey-11", "#171616", "Shade"],
     ["grey-12", "#000000", "Black"],
+    ["grey-13", "#6B6B6B", "Secondary text · AA"],
   ],
   buff: [
     ["buff-01", "#F2DC8E", "Alternative"],
@@ -57,8 +58,8 @@ export const COLORS = {
     ["buff-09", "#302C1C", "Shade 4"],
   ],
   messaging: [
-    ["success", "#36CC4F", "Success"],
-    ["error", "#FF0000", "Errors"],
+    ["success", "#1A7431", "Success · AA text"],
+    ["error", "#CC0000", "Errors · AA text"],
   ],
 };
 
@@ -94,6 +95,7 @@ export const TYPE_MOBILE = [
   ["P18", "Manrope · Regular / Medium", 16, "180%", 0, false],
   ["P16", "Manrope · Regular / Medium", 14, "180%", 0, false],
   ["P14", "Manrope · Regular / Medium", 12, "180%", 0, false],
+  ["P12", "Manrope · Regular / Medium", 12, "180%", 0, false],
 ];
 
 export const SPACING = [8, 16, 24, 32, 40, 48, 56, 64];

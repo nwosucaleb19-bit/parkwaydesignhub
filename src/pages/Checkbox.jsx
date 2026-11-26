@@ -67,7 +67,7 @@ export default function Checkbox({ fw, setFw }) {
       <Lead>20px box, 6px radius. Tangerine-01 fill with a white check when on; supports an indeterminate (mixed) state. The preview is interactive.</Lead>
 
       <SectionHeader label="Playground" desc="Click to toggle, or force a state below." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">State</span>

@@ -30,7 +30,7 @@ function Ramp({ rows, body }) {
           <span className="ph-rampmeta">
             {r[0]} · {r[2]}pt · {r[3]}{r[4] ? ` · ${r[4]}px` : ""} · {r[1]}
           </span>
-          <span style={{ ...specimenStyle(r), color: r[0].startsWith("P") ? "var(--pk-text-2)" : "var(--pk-text)" }}>
+          <span style={{ ...specimenStyle(r), color: r[0].startsWith("P") ? "var(--hub-text-2)" : "var(--hub-text)" }}>
             {r[0].startsWith("P") ? body : SAMPLE}
           </span>
         </div>
@@ -55,10 +55,10 @@ export default function Typography({ fw, setFw, product }) {
       </Lead>
 
       <SectionHeader label="Typeface" desc="PP Right Gothic Wide — the licensed display face, bundled with the hub. Download it to install on your system." />
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", borderTop: "1px solid var(--pk-line-soft)", padding: "16px 2px" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", borderTop: "1px solid var(--hub-line-soft)", padding: "16px 2px" }}>
         <div>
           <div className="ph-rowlabel" style={{ fontSize: 14 }}>PP Right Gothic Wide</div>
-          <div style={{ font: "400 12px var(--pk-sans)", color: "var(--pk-text-muted)", marginTop: 2 }}>Variable &amp; OpenType · all weights</div>
+          <div style={{ font: "400 12px var(--hub-sans)", color: "var(--hub-text-muted)", marginTop: 2 }}>Variable &amp; OpenType · all weights</div>
         </div>
         <div className="ph-dlrow">
           <a className="ph-dlbtn" href="/fonts/Right%20Gothic%20Wide/variable/PP%20Right%20Gothic%20Wide%20Variable.ttf" download="PP Right Gothic Wide Variable.ttf">
@@ -73,7 +73,7 @@ export default function Typography({ fw, setFw, product }) {
       <SectionHeader label="Ramp" desc="Switch between the desktop and mobile scales." />
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 4 }}>
         <Tabs value={device} onChange={setDevice} label="Device ramp" items={[["desktop", "Desktop"], ["mobile", "Mobile"]]} />
-        <span style={{ font: "500 11px var(--pk-mono)", color: "var(--pk-text-faint)" }}>
+        <span style={{ font: "500 11px var(--hub-mono)", color: "var(--hub-text-faint)" }}>
           Figma {device === "desktop" ? "88:140" : "530:6673"}
         </span>
       </div>

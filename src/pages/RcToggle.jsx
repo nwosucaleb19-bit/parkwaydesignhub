@@ -242,7 +242,7 @@ const on = ref(${checked});
 
 const STATES = [
   ["off",      "Off",      "Grey track, knob left — toggle is inactive."],
-  ["on",       "On",       "Tangerine-50 (#FAAA89) track, knob right — toggle is active."],
+  ["on",       "On",       "Tangerine-02 (#FAAA89) track, knob right — toggle is active."],
   ["disabled", "Disabled", "Tangerine-04 (#FDD5C4) track, non-interactive."],
 ];
 
@@ -268,13 +268,13 @@ export default function RcToggle({ fw, setFw }) {
   return (
     <>
       <Lead>
-        52×31 pill switch. Grey track when off, Tangerine-50 when on, 27px
+        52×31 pill switch. Grey track when off, Tangerine-02 when on, 27px
         white knob with a subtle drop shadow. The preview is interactive — click
         the toggle or force a state below.
       </Lead>
 
       <SectionHeader label="Playground" desc="Click the toggle or force a state below." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">State</span>
@@ -297,10 +297,10 @@ export default function RcToggle({ fw, setFw }) {
           <div key={k} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <LiveToggle state={k} onFlip={() => {}} />
             <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-              <span style={{ font: "600 13px var(--pk-sans)", color: "var(--pk-text)" }}>
+              <span style={{ font: "600 13px var(--hub-sans)", color: "var(--hub-text)" }}>
                 {STATES.find(([id]) => id === k)[1]}
               </span>
-              <span style={{ font: "400 13px var(--pk-sans)", color: "var(--pk-text-muted)" }}>
+              <span style={{ font: "400 13px var(--hub-sans)", color: "var(--hub-text-muted)" }}>
                 {STATES.find(([id]) => id === k)[2]}
               </span>
             </div>

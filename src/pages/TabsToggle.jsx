@@ -98,7 +98,7 @@ export default function TabsToggle({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Switch tabs, or switch the preview between light and dark." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} divider={false} />
       </div>
 

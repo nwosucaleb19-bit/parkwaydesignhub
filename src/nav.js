@@ -57,10 +57,10 @@ export const MODULES = [
         page: "colors",
         node: "87:32",
         status: "live",
-        count: 33,
+        count: 34,
         children: [
           { label: "Primary — Atomic Tangerine", count: 9, anchor: "tangerine" },
-          { label: "Secondary — Rich Grey & White", count: 13, anchor: "grey" },
+          { label: "Secondary — Rich Grey & White", count: 14, anchor: "grey" },
           { label: "Alternative — Buff", count: 9, anchor: "buff" },
           { label: "Messaging", count: 2, anchor: "messaging" },
         ],

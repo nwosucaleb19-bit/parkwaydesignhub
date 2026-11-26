@@ -9,7 +9,7 @@ import { rcReactButton, rcVueButton, rcFlutterButton, rcUsageSnippet } from "../
 const RC_VARIANT_TABS = [["primary", "Primary"], ["secondary", "Secondary"]];
 const PK_VARIANT_TABS = [["primary", "Primary"], ["alternative", "Alternative"]];
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 // ── Filled button preview ──────────────────────────────────────────────
 function LiveButton({ variant, size, state, platform, btn, fontFamily }) {
@@ -51,7 +51,8 @@ function LinkGlyph() {
     </svg>
   );
 }
-const LINK_COLORS = { default: "#F9956B", hover: "#C77756", pressed: "#955940", disabled: "#FDD5C4" };
+// Link TEXT uses the accent-text tokens (Tangerine-07/08/09 in light, 01/03/04 in dark) for WCAG AA.
+const LINK_COLORS = { default: "var(--pk-accent-text)", hover: "var(--pk-accent-text-hover)", pressed: "var(--pk-accent-text-pressed)", disabled: "var(--pk-tangerine-04)" };
 function LiveLink({ icon, state }) {
   const underline = state === "hover" || state === "pressed";
   return (
@@ -90,9 +91,9 @@ const LINK_PROPS_ROWS = [
 ];
 
 const LINK_STATES = [
-  ["default", "Default", "Tangerine-01, no underline."],
-  ["hover", "Hover", "Tangerine-06 with underline."],
-  ["pressed", "Pressed", "Tangerine-07 with underline."],
+  ["default", "Default", "Accent text (Tangerine-07; Tangerine-01 in dark), no underline."],
+  ["hover", "Hover", "Tangerine-08 (Tangerine-03 in dark) with underline."],
+  ["pressed", "Pressed", "Tangerine-09 (Tangerine-04 in dark) with underline."],
   ["disabled", "Disabled", "Tangerine-04, non-interactive."],
 ];
 
@@ -142,7 +143,7 @@ export default function Buttons({ fw, setFw, product }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Pick a style, then tune it; the preview and snippet update together." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">Style</span>

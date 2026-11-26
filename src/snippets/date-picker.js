@@ -10,10 +10,10 @@ const CAL_CSS = `.pk-cal { width: 324px; max-width: 100%; padding: 12px 16px; ba
 .pk-cal__head { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; }
 .pk-cal__title { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0;
   cursor: pointer; font: 600 14.7px/20.75px Inter, sans-serif; letter-spacing: -0.37px; color: var(--pk-text); }
-.pk-cal__title svg { color: var(--pk-tangerine-01); transition: transform .2s ease; }
+.pk-cal__title svg { color: var(--pk-accent-line); transition: transform var(--pk-duration-base) var(--pk-ease); }
 .pk-cal__title[aria-expanded="true"] svg { transform: rotate(90deg); }
 .pk-cal__nav { display: flex; gap: 8px; }
-.pk-cal__navbtn { display: flex; background: none; border: 0; padding: 0; cursor: pointer; color: var(--pk-tangerine-01); }
+.pk-cal__navbtn { display: flex; background: none; border: 0; padding: 0; cursor: pointer; color: var(--pk-accent-line); }
 .pk-cal__week, .pk-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 3.46px; margin: 0 -10px; }
 .pk-cal__grid { row-gap: 4.32px; }
 .pk-cal__wd { text-align: center; text-transform: uppercase; font: 600 11.24px/15.56px Inter, sans-serif;
@@ -24,36 +24,40 @@ const CAL_CSS = `.pk-cal { width: 324px; max-width: 100%; padding: 12px 16px; ba
 .pk-cal__day::before { content: ""; position: absolute; left: 50%; top: 50%; width: 38px; height: 38px;
   border-radius: 50%; transform: translate(-50%, -50%); }
 .pk-cal__day > span { position: relative; }
-.pk-cal__day.is-today { color: var(--pk-tangerine-01); }
-.pk-cal__day.is-selected { color: var(--pk-tangerine-01); font-size: 20.75px; font-weight: 500; line-height: 25px; }
+.pk-cal__day.is-today { color: var(--pk-accent-text); }
+.pk-cal__day.is-selected { color: var(--pk-accent-text); font-size: 20.75px; font-weight: 500; line-height: 25px; }
 .pk-cal__day.is-selected::before { background: var(--pk-calendar-selected-bg); }
 .pk-cal__day[aria-disabled="true"] { color: var(--pk-calendar-muted); cursor: default; }
 .pk-cal__months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 0; }
-.pk-cal__month { height: 44px; border: 0; border-radius: 22px; background: none; cursor: pointer;
+.pk-cal__month { height: 44px; border: 0; border-radius: var(--pk-radius-pill); background: none; cursor: pointer;
   font: 400 17.29px -apple-system, "SF Pro Display", Inter, sans-serif; color: var(--pk-text); }
-.pk-cal__month[aria-pressed="true"] { background: var(--pk-calendar-selected-bg); color: var(--pk-tangerine-01); }
+.pk-cal__month[aria-pressed="true"] { background: var(--pk-calendar-selected-bg); color: var(--pk-accent-text); }
 .pk-cal__timerow { display: flex; align-items: center; justify-content: space-between; width: 100%;
   padding: 14px 0 0; background: none; border: 0; cursor: pointer;
   font: 600 17.29px/20.75px Manrope; letter-spacing: 0.33px; color: var(--pk-text); }
-.pk-cal__timeval { margin-right: 6px; font: 600 15px Manrope; color: var(--pk-tangerine-01); }
-.pk-cal__timerow img { vertical-align: middle; transition: transform .2s ease; }
-.pk-cal__timerow[aria-expanded="true"] img { transform: rotate(90deg); }
+.pk-cal__timeval { margin-right: 6px; font: 600 15px Manrope; color: var(--pk-accent-text); }
+.pk-cal__caret { display: inline-block; vertical-align: middle; width: 24px; height: 24px;
+  background: var(--pk-accent-line); transition: transform var(--pk-duration-base) var(--pk-ease);
+  -webkit-mask: url(/assets/wallet/caret-right.svg) center / 24px no-repeat;
+  mask: url(/assets/wallet/caret-right.svg) center / 24px no-repeat; }
+.pk-cal__timerow[aria-expanded="true"] .pk-cal__caret { transform: rotate(90deg); }
 .pk-cal__time { display: flex; align-items: center; gap: 8px; padding-top: 12px; }
 .pk-cal__selwrap { position: relative; display: inline-flex; }
 .pk-cal__time select { -webkit-appearance: none; appearance: none; height: 40px; padding: 0 34px 0 14px;
-  border: 1px solid var(--pk-border); border-radius: 8px; background: transparent; cursor: pointer;
+  border: 1px solid var(--pk-border); border-radius: var(--pk-radius-md); background: transparent; cursor: pointer;
   font: 600 15px Manrope; color: var(--pk-text); }
 /* our own caret, inset 12px — the native arrow sits flush to the edge */
 .pk-cal__selcaret { position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
   display: flex; color: var(--pk-text-muted); pointer-events: none; }
-.pk-cal__ampm { display: inline-flex; margin-left: auto; border: 1px solid var(--pk-border); border-radius: 8px; overflow: hidden; }
+.pk-cal__ampm { display: inline-flex; margin-left: auto; border: 1px solid var(--pk-border); border-radius: var(--pk-radius-md); overflow: hidden; }
 .pk-cal__ampm button { height: 38px; padding: 0 12px; border: 0; background: transparent; cursor: pointer;
   font: 600 13px Manrope; color: var(--pk-text); }
-.pk-cal__ampm button[aria-pressed="true"] { background: var(--pk-calendar-selected-bg); color: var(--pk-tangerine-01); }
-.pk-cal__cta { width: 100%; padding: 8px 16px; border: 0; border-radius: 8px; cursor: pointer;
-  background: var(--pk-tangerine-01); color: var(--pk-white-01); font: 600 14px/1.8 Manrope; }
+.pk-cal__ampm button[aria-pressed="true"] { background: var(--pk-calendar-selected-bg); color: var(--pk-accent-text); }
+.pk-cal__cta { width: 100%; padding: 8px 16px; border: 0; border-radius: var(--pk-radius-md); cursor: pointer;
+  background: var(--pk-tangerine-01); color: var(--pk-grey-01); font: 600 14px/1.8 Manrope; }
+/* Grey-01 on Tangerine-01 = 8.5:1. White would be 2.2:1 (fails WCAG AA). */
 .pk-cal__cta:hover:not(:disabled) { background: var(--pk-tangerine-03); }
-.pk-cal__cta:disabled { background: var(--pk-tangerine-04); cursor: not-allowed; }`;
+.pk-cal__cta:disabled { background: var(--pk-tangerine-04); color: var(--pk-grey-07); cursor: not-allowed; }`;
 
 export const reactDatePicker = `// PkDatePicker.jsx — Parkway Wallet
 import { useEffect, useRef, useState } from "react";
@@ -181,7 +185,7 @@ export default function PkDatePicker({ value = null, withTime = false, minDate, 
               Select Time
               <span>
                 {time && <span className="pk-cal__timeval">{time.h}:{pad(time.min)} {time.pm ? "PM" : "AM"}</span>}
-                <img src="/assets/wallet/caret-right.svg" width="24" height="24" alt="" />
+                <span className="pk-cal__caret" aria-hidden="true" />
               </span>
             </button>
             {timeOpen && time && (
@@ -350,7 +354,7 @@ function choose() {
           Select Time
           <span>
             <span v-if="time" class="pk-cal__timeval">{{ time.h }}:{{ pad(time.min) }} {{ time.pm ? "PM" : "AM" }}</span>
-            <img src="/assets/wallet/caret-right.svg" width="24" height="24" alt="" />
+            <span class="pk-cal__caret" aria-hidden="true" />
           </span>
         </button>
         <div v-if="timeOpen && time" class="pk-cal__time" role="group" aria-label="Time">
@@ -430,6 +434,8 @@ class _PkDatePickerState extends State<PkDatePicker> {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final text = dark ? PkSurfaceDark.text : PkSurfaceLight.text;
     final selBg = dark ? PkSurfaceDark.calendarSelected : PkSurfaceLight.calendarSelected;
+    final accentText = dark ? PkSurfaceDark.accentText : PkSurfaceLight.accentText;
+    final line = dark ? PkSurfaceDark.accentLine : PkSurfaceLight.accentLine;
     const sf = '.SF Pro Display'; // iOS system face; falls back to the platform default elsewhere
 
     final header = Padding(
@@ -441,15 +447,15 @@ class _PkDatePickerState extends State<PkDatePicker> {
             Text('\${_months[_view.month - 1]} \${_view.year}', style: TextStyle(fontFamily: 'Inter',
               fontWeight: FontWeight.w600, fontSize: 14.7, letterSpacing: -0.37, color: text)),
             const SizedBox(width: 4),
-            AnimatedRotation(turns: _monthView ? .25 : 0, duration: const Duration(milliseconds: 200),
-              child: const PhosphorIcon(PhosphorIconsBold.caretRight, size: 12, color: PkColors.tangerine01)),
+            AnimatedRotation(turns: _monthView ? .25 : 0, duration: PkMotion.base,
+              child: PhosphorIcon(PhosphorIconsBold.caretRight, size: 12, color: line)),
           ]),
         ),
         const Spacer(),
         IconButton(onPressed: () => _shift(-1), tooltip: _monthView ? 'Previous year' : 'Previous month',
-          icon: const PhosphorIcon(PhosphorIconsBold.caretLeft, size: 20, color: PkColors.tangerine01)),
+          icon: PhosphorIcon(PhosphorIconsBold.caretLeft, size: 20, color: line)),
         IconButton(onPressed: () => _shift(1), tooltip: _monthView ? 'Next year' : 'Next month',
-          icon: const PhosphorIcon(PhosphorIconsBold.caretRight, size: 20, color: PkColors.tangerine01)),
+          icon: PhosphorIcon(PhosphorIconsBold.caretRight, size: 20, color: line)),
       ]),
     );
 
@@ -472,7 +478,7 @@ class _PkDatePickerState extends State<PkDatePicker> {
               fontWeight: sel ? FontWeight.w500 : FontWeight.w400,
               color: dis
                 ? (dark ? PkSurfaceDark.calendarMuted : PkSurfaceLight.calendarMuted)
-                : (sel || tod) ? PkColors.tangerine01 : text,
+                : (sel || tod) ? accentText : text,
             ))),
           )),
         ),
@@ -486,13 +492,13 @@ class _PkDatePickerState extends State<PkDatePicker> {
       ? GridView.count(crossAxisCount: 3, shrinkWrap: true, childAspectRatio: 2.2,
           physics: const NeverScrollableScrollPhysics(), children: [
           for (var m = 1; m <= 12; m++) InkWell(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(PkRadius.pill),
             onTap: () => setState(() { _view = DateTime(_view.year, m); _monthView = false; }),
             child: Container(alignment: Alignment.center,
               decoration: BoxDecoration(color: m == _view.month ? selBg : null,
-                borderRadius: BorderRadius.circular(22)),
+                borderRadius: BorderRadius.circular(PkRadius.pill)),
               child: Text(_months[m - 1].substring(0, 3), style: TextStyle(fontFamily: sf, fontSize: 17.29,
-                color: m == _view.month ? PkColors.tangerine01 : text))),
+                color: m == _view.month ? accentText : text))),
           ),
         ])
       : Column(children: [
@@ -515,11 +521,12 @@ class _PkDatePickerState extends State<PkDatePicker> {
           Text('Select Time', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w600,
             fontSize: 17.29, letterSpacing: 0.33, color: text)),
           const Spacer(),
-          if (_time != null) Text(_time!.format(context), style: const TextStyle(fontFamily: 'Manrope',
-            fontWeight: FontWeight.w600, fontSize: 15, color: PkColors.tangerine01)),
+          if (_time != null) Text(_time!.format(context), style: TextStyle(fontFamily: 'Manrope',
+            fontWeight: FontWeight.w600, fontSize: 15, color: accentText)),
           const SizedBox(width: 6),
-          AnimatedRotation(turns: _timeOpen ? .25 : 0, duration: const Duration(milliseconds: 200),
-            child: SvgPicture.asset('assets/wallet/caret-right.svg', width: 24, height: 24)),
+          AnimatedRotation(turns: _timeOpen ? .25 : 0, duration: PkMotion.base,
+            child: SvgPicture.asset('assets/wallet/caret-right.svg', width: 24, height: 24,
+              colorFilter: ColorFilter.mode(line, BlendMode.srcIn))),
         ])),
       ),
       if (_timeOpen) SizedBox(height: 160, child: _PkTimeWheel(
@@ -542,10 +549,10 @@ class _PkDatePickerState extends State<PkDatePicker> {
           style: FilledButton.styleFrom(
             backgroundColor: PkColors.tangerine01,
             disabledBackgroundColor: PkColors.tangerine04,
-            foregroundColor: PkColors.white01,
-            disabledForegroundColor: PkColors.white01,
+            foregroundColor: PkColors.grey01,       // 8.5:1 on Tangerine-01
+            disabledForegroundColor: PkColors.grey07,
             padding: const EdgeInsets.symmetric(vertical: 8),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PkRadius.md)),
             textStyle: const TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w600, fontSize: 14, height: 1.8),
           ),
           child: const Text('Choose'),

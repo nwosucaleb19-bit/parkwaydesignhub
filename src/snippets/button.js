@@ -32,12 +32,12 @@ export default function PkButton({
 
 /* parkway-button.css
 .pk-btn {
-  height: 54px; border-radius: 27px; border: 0; cursor: pointer;
+  height: 54px; border-radius: var(--pk-radius-pill); border: 0; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
   gap: 6px; font: 600 14px/1 Manrope, sans-serif;
-  color: var(--pk-grey-01); transition: background .15s ease;
+  color: var(--pk-grey-01); transition: background var(--pk-duration-fast) var(--pk-ease);
 }
-.pk-btn--mobile { border-radius: 8px; }   — mobile platform
+.pk-btn--mobile { border-radius: var(--pk-radius-md); }   — mobile platform
 .pk-btn--primary            { background: var(--pk-tangerine-01); }
 .pk-btn--primary:hover      { background: var(--pk-tangerine-03); }
 .pk-btn--primary:disabled   { background: var(--pk-tangerine-04);
@@ -82,12 +82,12 @@ const arrow = computed(() => props.withArrow ?? props.size === "icon");
 
 <style scoped>
 .pk-btn {
-  height: 54px; border-radius: 27px; border: 0; cursor: pointer;
+  height: 54px; border-radius: var(--pk-radius-pill); border: 0; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
   gap: 6px; font: 600 14px/1 Manrope, sans-serif;
-  color: var(--pk-grey-01); transition: background .15s ease;
+  color: var(--pk-grey-01); transition: background var(--pk-duration-fast) var(--pk-ease);
 }
-.pk-btn--mobile { border-radius: 8px; }   /* mobile platform */
+.pk-btn--mobile { border-radius: var(--pk-radius-md); }   /* mobile platform */
 .pk-btn--primary            { background: var(--pk-tangerine-01); }
 .pk-btn--primary:hover      { background: var(--pk-tangerine-03); }
 .pk-btn--primary:disabled   { background: var(--pk-tangerine-04);
@@ -134,7 +134,7 @@ class PkButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final primary = variant == PkVariant.primary;
-    final radius = platform == PkPlatform.mobile ? 8.0 : 27.0;
+    final radius = platform == PkPlatform.mobile ? PkRadius.md : PkRadius.pill;
     return SizedBox(
       width: _widths[size],
       height: 54,

@@ -11,8 +11,8 @@ function LiveRadio({ state, dark, onFlip }) {
   const disabled = state === "disabled" || state === "disabled-active";
   const ringDefault = dark ? "#3A3A38" : "#C6C6C6";
   const ringDisabled = dark ? "#4A4A46" : "#BBBBBB";
-  const ring = disabled ? ringDisabled : checked ? "#F9956B" : ringDefault;
-  const dot  = disabled ? ringDisabled : "#F9956B";
+  const ring = disabled ? ringDisabled : checked ? "var(--pk-accent-line)" : ringDefault;
+  const dot  = disabled ? ringDisabled : "var(--pk-accent-line)";
   return (
     <button
       type="button"
@@ -77,14 +77,14 @@ export default function Radio({ fw, setFw }) {
       <Lead>
         20 × 20 px radio button following the Wallet Figma spec. Active state: Tangerine-01 ring
         and inner dot. Disabled state: Rich Grey 07 ring, no interaction. Built on a native{" "}
-        <code style={{ font: "inherit", background: "var(--pk-stage)", padding: "1px 4px", borderRadius: 4 }}>
+        <code style={{ font: "inherit", background: "var(--hub-stage)", padding: "1px 4px", borderRadius: 4 }}>
           &lt;input type="radio"&gt;
         </code>{" "}
         for full keyboard and screen-reader support.
       </Lead>
 
       <SectionHeader label="Playground" desc="Click to toggle, or force a state below." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">State</span>

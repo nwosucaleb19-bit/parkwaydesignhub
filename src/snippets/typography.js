@@ -23,6 +23,7 @@ export const typoCssDesktop = `/* parkway-type.css — desktop ramp (PP Right Go
   .pk-h6 { font-size: 12px; }
   .pk-p21 { font-size: 18px; } .pk-p18 { font-size: 16px; }
   .pk-p16 { font-size: 14px; } .pk-p14 { font-size: 12px; }
+  .pk-p12 { font-size: 12px; }  /* 12px is the mobile floor */
 }`;
 
 export const typoFlutter = `// parkway_text_theme.dart — mobile ramp from Figma
@@ -58,4 +59,8 @@ const pkTextTheme = TextTheme(
     fontFamily: _manrope, fontSize: 14, height: 1.80),
   labelSmall: TextStyle(     // P14 — 12pt / 180%
     fontFamily: _manrope, fontSize: 12, height: 1.80),
-);`;
+);
+
+// P12 — 12pt / 180%. Same size as P14 on mobile (12pt is the floor);
+// TextTheme has no spare slot, so it ships as a constant.
+const pkP12 = TextStyle(fontFamily: _manrope, fontSize: 12, height: 1.80);`;

@@ -6,9 +6,9 @@ import { reactBadge, vueBadge, flutterBadge, usageBadge } from "../snippets/wall
 
 // [key, label, { light:[bg,fg], dark:[bg,fg] }]
 const BADGES = [
-  ["success", "Successful", { light: ["#E7F7EA", "#1F8A3B"], dark: ["#16331C", "#6BBF74"] }],
-  ["failed", "Failed", { light: ["#FDECEC", "#E5484D"], dark: ["#3A1D1E", "#FF6166"] }],
-  ["pending", "Pending", { light: ["#FAF1D2", "#918455"], dark: ["#2A2414", "#D8B86A"] }],
+  ["success", "Successful", { light: ["#E7F7EA", "#1A7431"], dark: ["#16331C", "#6BBF74"] }],
+  ["failed", "Failed", { light: ["#FDECEC", "#CC0000"], dark: ["#3A1D1E", "#FF6166"] }],
+  ["pending", "Pending", { light: ["#FAF1D2", "#615839"], dark: ["#2A2414", "#D8B86A"] }],
   ["alternate", "Not linked", { light: ["#EFEFEF", "#444444"], dark: ["#262626", "#A5A5A0"] }],
 ];
 
@@ -39,7 +39,7 @@ export default function Badges({ fw, setFw }) {
       <Lead>Small status pill, 22px tall, Manrope SemiBold 11 on a soft tint. Four semantic statuses, each with a light and dark pairing.</Lead>
 
       <SectionHeader label="Playground" desc="Pick a status; the usage snippet updates. All four shown for reference." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px" }}>
           <span className="ph-rowlabel">Status</span>
@@ -89,6 +89,25 @@ export default function Badges({ fw, setFw }) {
             ))}
           </tbody>
         </table>
+      </div>
+      <SectionHeader label="Usage guidelines" />
+      <div className="ph-guidance">
+        <div>
+          <p className="ph-guidehead"><span className="ph-dot ok" aria-hidden="true" />Do</p>
+          <ul className="ph-guidelist">
+            <li>Use one word where you can — Successful, Failed, Pending.</li>
+            <li>Let the label carry the meaning; the colour only reinforces it.</li>
+            <li>Place the badge next to the item it describes, e.g. at the end of a transaction row.</li>
+          </ul>
+        </div>
+        <div>
+          <p className="ph-guidehead"><span className="ph-dot err" aria-hidden="true" />Don't</p>
+          <ul className="ph-guidelist">
+            <li>Don't use a badge as a button — it isn't interactive.</li>
+            <li>Don't invent colours for new statuses; map them to the four that exist or ask design.</li>
+            <li>Don't put more than one badge on the same item.</li>
+          </ul>
+        </div>
       </div>
     </>
   );

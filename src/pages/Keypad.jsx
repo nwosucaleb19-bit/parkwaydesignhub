@@ -4,7 +4,7 @@ import { useTheme } from "../theme.jsx";
 import { Lead, SectionHeader, Tabs, CodeBlock, PreviewStage, ModeRow } from "../components/primitives.jsx";
 import { reactKeypad, vueKeypad, flutterKeypad, usageKeypad } from "../snippets/keypad.js";
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
 function LiveKeypad({ variant, onEvent }) {
@@ -45,8 +45,8 @@ function LiveKeypad({ variant, onEvent }) {
               {Array.from({ length }, (_, i) => (
                 <span key={i} className="ph-keypad__dot">
                   {i < code.length
-                    ? <img className="is-filled" src="/assets/wallet/dot-filled.svg" width="15" height="15" alt="" />
-                    : <img className="is-empty" src="/assets/wallet/dot-empty.svg" width="17" height="17" alt="" />}
+                    ? <i className="is-filled" />
+                    : <i className="is-empty" />}
                 </span>
               ))}
             </div>
@@ -64,7 +64,7 @@ function LiveKeypad({ variant, onEvent }) {
         ))}
         {variant === "passcode" ? (
           <button type="button" className="ph-keypad__key ph-keypad__key--ghost" aria-label="Use Face ID" onClick={() => onEvent("onBiometric()")}>
-            <img src="/assets/wallet/face-id.svg" width="32" height="32" alt="" />
+            <span className="ph-keypad__faceid" />
           </button>
         ) : (
           <span className="ph-keypad__spacer" aria-hidden="true" />
@@ -107,7 +107,7 @@ export default function Keypad({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Tap the keys, or focus the keypad and type numbers." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={{ ...ROW, borderBottom: 0 }}>
           <span className="ph-rowlabel">Variant</span>
@@ -117,7 +117,7 @@ export default function Keypad({ fw, setFw }) {
 
       <PreviewStage mode={mode} tall stageStyle={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
         <LiveKeypad key={variant} variant={variant} onEvent={setEvent} />
-        <p className="ph-statedesc" aria-live="polite" style={{ margin: 0, minHeight: 18, fontFamily: "var(--pk-mono)" }}>
+        <p className="ph-statedesc" aria-live="polite" style={{ margin: 0, minHeight: 18, fontFamily: "var(--hub-mono)" }}>
           {event ? `→ ${event}` : ""}
         </p>
       </PreviewStage>

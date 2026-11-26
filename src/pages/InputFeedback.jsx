@@ -4,18 +4,17 @@ import { useTheme } from "../theme.jsx";
 import { Lead, SectionHeader, Tabs, CodeBlock, PreviewStage, ModeRow } from "../components/primitives.jsx";
 import { reactFeedback, vueFeedback, flutterFeedback, usageFeedback } from "../snippets/input-feedback.js";
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 const MESSAGES = {
   error: "No invoice was found",
   success: "This invoice has already been paid",
 };
-const ICON = { error: "/assets/wallet/x-circle.svg", success: "/assets/wallet/check-circle.svg" };
 
 export function Feedback({ variant, children, id }) {
   return (
     <p id={id} className={`ph-feedback ph-feedback--${variant}`} role={variant === "error" ? "alert" : "status"} style={{ margin: 0 }}>
-      <img src={ICON[variant]} width="18" height="18" alt="" />
+      <span className="ph-feedback__icon" aria-hidden="true" />
       {children}
     </p>
   );
@@ -49,7 +48,7 @@ export default function InputFeedback({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Switch the variant, or show the message under a field." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">Variant</span>

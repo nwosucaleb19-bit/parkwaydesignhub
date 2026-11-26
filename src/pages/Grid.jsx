@@ -9,7 +9,7 @@ function Scale({ base, steps, accent, accentSoft }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       {steps.map((v) => (
         <div key={v} style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <span style={{ font: "500 11px var(--pk-mono)", color: "var(--pk-text-muted)", width: 96, flex: "none" }}>
+          <span style={{ font: "500 11px var(--hub-mono)", color: "var(--hub-text-muted)", width: 96, flex: "none" }}>
             {v / base}× · {v}px
           </span>
           <span style={{ height: 12, width: v * 4, maxWidth: "100%", borderRadius: 3, background: v >= base * 4 ? accent : accentSoft }} />
@@ -73,12 +73,12 @@ export default function Grid({ fw, setFw, product }) {
 
       <SectionHeader label="8-point grid" desc="The layout default — section, card, and stack spacing. Matches the Spacing tokens." />
       <div className="ph-stage" style={{ marginTop: 6 }}>
-        <Scale base={8} steps={EIGHT} accent="var(--pk-accent)" accentSoft="var(--pk-accent-hover)" />
+        <Scale base={8} steps={EIGHT} accent="var(--hub-accent)" accentSoft="var(--hub-accent-hover)" />
       </div>
 
       <SectionHeader label="4-point grid" desc="Half-steps for tight spots — icon-to-label gaps, dense controls, optical nudges." />
       <div className="ph-stage" style={{ marginTop: 6 }}>
-        <Scale base={4} steps={FOUR} accent="var(--pk-accent)" accentSoft="var(--pk-accent-soft)" />
+        <Scale base={4} steps={FOUR} accent="var(--hub-accent)" accentSoft="var(--hub-accent-soft)" />
       </div>
 
       <SectionHeader label="How values derive" desc="Pick a base (8 for layout, 4 for fine work), then multiply." />

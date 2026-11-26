@@ -28,7 +28,7 @@ export default function Spacing({ fw, setFw, product }) {
             <span className={`ph-spacelabel${sel === i ? " act" : ""}`}>
               space-{i + 1} · {s}px
             </span>
-            <span className="ph-spacebar" style={{ height: s, background: sel === i ? "var(--pk-accent)" : "var(--pk-accent-hover)" }} />
+            <span className="ph-spacebar" style={{ height: s, background: sel === i ? "var(--hub-accent)" : "var(--hub-accent-hover)" }} />
           </button>
         ))}
       </div>

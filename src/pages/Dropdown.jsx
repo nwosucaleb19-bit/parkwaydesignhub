@@ -6,7 +6,7 @@ import { CaretDown, Check } from "../iconography/index.js";
 import { NIGERIA_STATES } from "../data/nigeria-states.js";
 import { reactDropdown, vueDropdown, flutterDropdown, usageDropdown } from "../snippets/dropdown.js";
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 function LiveDropdown({ state, options = NIGERIA_STATES }) {
   const id = useId();
@@ -140,7 +140,7 @@ export default function Dropdown({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Open it and pick a state. With the keyboard: arrows to move, type letters to jump (e.g. “La” → Lagos), Enter to pick, Esc to close." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={{ ...ROW, borderBottom: 0 }}>
           <span className="ph-rowlabel">State</span>

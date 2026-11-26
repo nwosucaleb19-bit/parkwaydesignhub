@@ -116,8 +116,8 @@ export default function RcContactInput({
   const disabled = state === "disabled";
   const hasError  = state === "error";
 
-  const BORDER = { default: "#9ea2b3", focused: "#3e414c", error: "#e62e2e",
-                   success: "#069952", disabled: "#9ea2b3" };
+  const BORDER = { default: "#9ea2b3", focused: "#3e414c", error: "#CC0000",
+                   success: "#1A7431", disabled: "#9ea2b3" };
   const BG = theme === "filled"
     ? { default: "#f6f7f9", focused: "#f5f8ff", error: "rgba(255,230,230,0.6)",
         success: "rgba(230,255,243,0.6)", disabled: "#f6f7f9" }
@@ -129,8 +129,8 @@ export default function RcContactInput({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
       {label && (
-        <label style={{ font: "600 14px/1.6 'Noto Sans',sans-serif",
-                        color: hasError ? "#e62e2e" : "#141519" }}>
+        <label style={{ font: "600 14px/1.6 Manrope,sans-serif",
+                        color: hasError ? "#CC0000" : "#141519" }}>
           {label}{mandatory && <span aria-hidden="true"> *</span>}
         </label>
       )}
@@ -153,7 +153,7 @@ export default function RcContactInput({
             padding: "12px 10px 12px 16px",
             borderRight: \`1px solid \${borderColor}\`,
             background: "transparent", border: 0, cursor: disabled ? "not-allowed" : "pointer",
-            fontFamily: "'Noto Sans',sans-serif", fontSize: 14, fontWeight: 500, color: "#141519",
+            fontFamily: "Manrope,sans-serif", fontSize: 14, fontWeight: 500, color: "#141519",
             flexShrink: 0,
           }}
         >
@@ -172,16 +172,16 @@ export default function RcContactInput({
           style={{
             flex: 1, border: 0, background: "transparent", outline: "none",
             padding: "12px 16px",
-            font: "400 16px/24px 'Noto Sans',sans-serif",
+            font: "400 16px/24px Manrope,sans-serif",
             color: disabled ? "#838799" : "#141519",
           }}
         />
       </div>
       {hasError && errorMsg && (
-        <span style={{ font: "400 12px/16px 'Noto Sans',sans-serif", color: "#e62e2e" }}>{errorMsg}</span>
+        <span style={{ font: "400 12px/16px Manrope,sans-serif", color: "#CC0000" }}>{errorMsg}</span>
       )}
       {!hasError && helpText && (
-        <span style={{ font: "400 12px/16px 'Noto Sans',sans-serif", color: "#6b6f80" }}>{helpText}</span>
+        <span style={{ font: "400 12px/16px Manrope,sans-serif", color: "#6b6f80" }}>{helpText}</span>
       )}
     </div>
   );
@@ -221,8 +221,8 @@ class _RcContactInputState extends State<RcContactInput> {
   static const _border = {
     RcInputState.idle:     Color(0xFF9EA2B3),
     RcInputState.focused:  Color(0xFF3E414C),
-    RcInputState.error:    Color(0xFFE62E2E),
-    RcInputState.success:  Color(0xFF069952),
+    RcInputState.error:    Color(0xFFCC0000),
+    RcInputState.success:  Color(0xFF1A7431),
     RcInputState.disabled: Color(0xFF9EA2B3),
   };
 
@@ -236,8 +236,8 @@ class _RcContactInputState extends State<RcContactInput> {
       crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min,
       children: [
         Text(widget.label,
-          style: TextStyle(fontFamily: 'Noto Sans', fontSize: 14, fontWeight: FontWeight.w600,
-            color: hasError ? const Color(0xFFE62E2E) : const Color(0xFF141519))),
+          style: TextStyle(fontFamily: 'Manrope', fontSize: 14, fontWeight: FontWeight.w600,
+            color: hasError ? const Color(0xFFCC0000) : const Color(0xFF141519))),
         const SizedBox(height: 4),
         Container(
           decoration: BoxDecoration(
@@ -263,7 +263,7 @@ class _RcContactInputState extends State<RcContactInput> {
                       Text(_selected.flag, style: const TextStyle(fontSize: 18)),
                       const SizedBox(width: 6),
                       Text(_selected.dial,
-                        style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 14, fontWeight: FontWeight.w500)),
+                        style: const TextStyle(fontFamily: 'Manrope', fontSize: 14, fontWeight: FontWeight.w500)),
                       const Icon(Icons.arrow_drop_down, size: 16, color: Color(0xFF838799)),
                     ]),
                   ),
@@ -274,7 +274,7 @@ class _RcContactInputState extends State<RcContactInput> {
                     controller: widget.controller,
                     enabled: !disabled,
                     keyboardType: TextInputType.phone,
-                    style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 16),
+                    style: const TextStyle(fontFamily: 'Manrope', fontSize: 16),
                     decoration: const InputDecoration(
                       hintText: '800 000 0000',
                       hintStyle: TextStyle(color: Color(0xFF838799)),
@@ -289,10 +289,10 @@ class _RcContactInputState extends State<RcContactInput> {
         ),
         if (hasError && widget.errorText != null)
           Padding(padding: const EdgeInsets.only(top: 4),
-            child: Text(widget.errorText!, style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 12, color: Color(0xFFE62E2E)))),
+            child: Text(widget.errorText!, style: const TextStyle(fontFamily: 'Manrope', fontSize: 12, color: Color(0xFFCC0000)))),
         if (!hasError && widget.helpText != null)
           Padding(padding: const EdgeInsets.only(top: 4),
-            child: Text(widget.helpText!, style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 12, color: Color(0xFF6B6F80)))),
+            child: Text(widget.helpText!, style: const TextStyle(fontFamily: 'Manrope', fontSize: 12, color: Color(0xFF6B6F80)))),
       ],
     );
   }
@@ -310,7 +310,7 @@ const PROPS_ROWS = [
   ["errorMsg",      "string",                                             "—",              "Shown below in error state."],
 ];
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 export default function InputsContact({ fw, setFw }) {
   const app = useTheme();
@@ -332,7 +332,7 @@ export default function InputsContact({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Toggle theme and state to preview the contact input." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">Theme</span>

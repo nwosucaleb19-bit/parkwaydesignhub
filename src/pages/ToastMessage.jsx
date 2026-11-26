@@ -10,14 +10,14 @@ function ToastIcon({ variant }) {
   if (variant === "warning") {
     return (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3 22 21H2L12 3Z" fill="#FF0000" />
+        <path d="M12 3 22 21H2L12 3Z" fill="#CC0000" />
         <path d="M12 9.5v5M12 17.4v.2" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
     );
   }
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" fill="#36CC4F" />
+      <circle cx="12" cy="12" r="10" fill="#1A7431" />
       <path d="M7.5 12.2l3 3 6-6" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -54,7 +54,7 @@ export default function ToastMessage({ fw, setFw }) {
       <Lead>Dark toast for transient feedback. Two semantic variants — success and warning — set in white Manrope on Grey-11, 10px radius.</Lead>
 
       <SectionHeader label="Playground" desc="Switch the variant; the preview and snippet update together." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">Variant</span>

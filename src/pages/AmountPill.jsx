@@ -65,7 +65,7 @@ export default function AmountPill({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Pick an amount — click, or use the arrow keys." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} divider={false} />
       </div>
 

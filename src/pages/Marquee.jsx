@@ -89,7 +89,7 @@ export default function Marquee({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Adjust scroll speed; the usage snippet updates." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px" }}>
           <span className="ph-rowlabel">Speed</span>

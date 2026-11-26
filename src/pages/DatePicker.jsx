@@ -5,7 +5,7 @@ import { Lead, SectionHeader, Tabs, CodeBlock, PreviewStage, ModeRow } from "../
 import { CaretDown, CaretLeft, CaretRight } from "../iconography/index.js";
 import { reactDatePicker, vueDatePicker, flutterDatePicker, usageDatePicker } from "../snippets/date-picker.js";
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -153,7 +153,7 @@ function LiveCalendar({ withTime, disablePast, onChoose }) {
               Select Time
               <span className="ph-cal__timerow-r">
                 {time && <span className="ph-cal__timeval">{fmtTime(time)}</span>}
-                <img src="/assets/wallet/caret-right.svg" width="24" height="24" alt="" />
+                <span className="ph-cal__caret" aria-hidden="true" />
               </span>
             </button>
             {timeOpen && time && (
@@ -220,7 +220,7 @@ export default function DatePicker({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" desc="Pick a date, then Choose. With the keyboard, arrow keys move between days." />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={ROW}>
           <span className="ph-rowlabel">Variant</span>
@@ -234,7 +234,7 @@ export default function DatePicker({ fw, setFw }) {
 
       <PreviewStage mode={mode} tall stageStyle={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
         <LiveCalendar key={variant} withTime={withTime} disablePast={past === "disabled"} onChoose={onChoose} />
-        <p className="ph-statedesc" aria-live="polite" style={{ margin: 0, minHeight: 18, fontFamily: "var(--pk-mono)" }}>
+        <p className="ph-statedesc" aria-live="polite" style={{ margin: 0, minHeight: 18, fontFamily: "var(--hub-mono)" }}>
           {event ? `→ ${event}` : ""}
         </p>
       </PreviewStage>
@@ -246,10 +246,10 @@ export default function DatePicker({ fw, setFw }) {
       <SectionHeader label="Day states" />
       <div className="ph-statelist">
         {[
-          ["Default", "var(--pk-cal-text)", false, "SF Pro Display Regular 17.3 — black in light mode, off-white in dark."],
-          ["Today", "#F9956B", false, "Tangerine text, no fill."],
-          ["Selected", "#F9956B", true, "38px Tangerine-05 circle, tangerine Medium 20.7."],
-          ["Out of range", "var(--pk-cal-muted)", false, "Grey-03. Shown but can't be picked (minDate / maxDate)."],
+          ["Default", "var(--pk-text)", false, "SF Pro Display Regular 17.3 — black in light mode, off-white in dark."],
+          ["Today", "var(--pk-accent-text)", false, "Accent text (Tangerine-07; Tangerine-01 in dark), no fill."],
+          ["Selected", "var(--pk-accent-text)", true, "38px Tangerine-05 circle, accent-text Medium 20.7."],
+          ["Out of range", "var(--pk-calendar-muted)", false, "Grey-03. Shown but can't be picked (minDate / maxDate)."],
         ].map(([name, color, filled, desc]) => (
           <div key={name} className="ph-stateline">
             <span className="ph-statedot" style={{ background: filled ? "#FEEAE1" : "transparent", border: `2px solid ${color}` }} />

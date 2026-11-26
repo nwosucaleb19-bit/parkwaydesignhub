@@ -13,27 +13,27 @@ const STATES_JS = `const NIGERIA_STATES = [
 ];`;
 
 const DROPDOWN_CSS = `.pk-field { display: grid; gap: 6px; }
-.pk-field__label { font: 600 12px Manrope; color: var(--pk-label); }
+.pk-field__label { font: 500 12px/1.415 Manrope; color: var(--pk-label); }
 .pk-dropdown { position: relative; }
 .pk-dropdown__trigger { display: flex; align-items: center; gap: 8px; width: 100%; height: 45px;
-  padding: 0 16px; border: 1px solid var(--pk-border); border-radius: 8px; background: var(--pk-field-bg);
-  font: 400 14px Manrope; color: var(--pk-text); text-align: left; cursor: pointer; }
+  padding: 0 16px; border: 1px solid var(--pk-border); border-radius: var(--pk-radius-xs); background: var(--pk-field-bg);
+  font: 400 12px/1.415 Manrope; color: var(--pk-text); text-align: left; cursor: pointer; }
 .pk-dropdown__trigger:focus-visible,
-.pk-dropdown__trigger[aria-expanded="true"] { outline: 0; border-color: var(--pk-tangerine-01); box-shadow: 0 0 0 3px var(--pk-focus-ring); }
+.pk-dropdown__trigger[aria-expanded="true"] { outline: 0; border-color: var(--pk-accent-line); box-shadow: 0 0 0 3px var(--pk-focus-ring); }
 .pk-dropdown__trigger[aria-invalid="true"] { border-color: var(--pk-error); }
 .pk-dropdown__trigger:disabled { background: var(--pk-field-bg-disabled); color: var(--pk-grey-07); cursor: not-allowed; }
 .pk-dropdown__value { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pk-dropdown__value.is-placeholder { color: var(--pk-placeholder); }
-.pk-dropdown__chev { display: flex; color: var(--pk-text-muted); transition: transform .2s ease; }
+.pk-dropdown__chev { display: flex; color: var(--pk-text-muted); transition: transform var(--pk-duration-base) var(--pk-ease); }
 .pk-dropdown__trigger[aria-expanded="true"] .pk-dropdown__chev { transform: rotate(180deg); }
 .pk-dropdown__menu { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px);
   max-height: 240px; overflow-y: auto; margin: 0; padding: 6px; list-style: none;
-  background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: 8px;
+  background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-md);
   box-shadow: 0 10px 15px -3px rgba(18,18,18,.08), 0 4px 6px -4px rgba(18,18,18,.08); }
 .pk-dropdown__opt { display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 12px; border-radius: 6px; font: 400 14px Manrope; color: var(--pk-text); cursor: pointer; }
+  padding: 10px 12px; border-radius: var(--pk-radius-sm); font: 400 14px Manrope; color: var(--pk-text); cursor: pointer; }
 .pk-dropdown__opt.is-active { background: var(--pk-tangerine-05); }
-.pk-dropdown__opt[aria-selected="true"] { font-weight: 600; color: var(--pk-tangerine-06); }
+.pk-dropdown__opt[aria-selected="true"] { font-weight: 600; color: var(--pk-accent-text); }
 .pk-field__help.is-error { font: 400 12px Manrope; color: var(--pk-error); }`;
 
 export const reactDropdown = `// PkDropdown.jsx — Parkway Wallet
@@ -262,21 +262,21 @@ class PkDropdown extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final s = (Color l, Color d) => dark ? d : l;
     OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: c, width: w));
-    final text = TextStyle(fontFamily: 'Manrope', fontSize: 14,
+      borderRadius: BorderRadius.circular(PkRadius.xs), borderSide: BorderSide(color: c, width: w));
+    final text = TextStyle(fontFamily: 'Manrope', fontSize: 12, height: 1.415,
       color: s(PkSurfaceLight.text, PkSurfaceDark.text));
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.only(bottom: 6),
-        child: Text(label, style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w600,
+        child: Text(label, style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w500,
           fontSize: 12, color: s(PkSurfaceLight.label, PkSurfaceDark.label))),
       ),
       DropdownButtonFormField<String>(
         value: value,
         isExpanded: true,
         menuMaxHeight: 240,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(PkRadius.md),
         dropdownColor: s(PkSurfaceLight.surface, PkSurfaceDark.surface),
         icon: PhosphorIcon(PhosphorIconsRegular.caretDown, size: 16,
           color: s(PkColors.grey08, PkColors.grey02)),
@@ -286,14 +286,15 @@ class PkDropdown extends StatelessWidget {
         items: [
           for (final o in options) DropdownMenuItem(value: o, child: Text(o,
             style: o == value
-              ? text.copyWith(fontWeight: FontWeight.w600, color: PkColors.tangerine06)
+              ? text.copyWith(fontWeight: FontWeight.w600,
+                  color: s(PkSurfaceLight.accentText, PkSurfaceDark.accentText))
               : text)),
         ],
         decoration: InputDecoration(
           errorText: error,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           enabledBorder: border(s(PkSurfaceLight.border, PkSurfaceDark.border)),
-          focusedBorder: border(PkColors.tangerine01),
+          focusedBorder: border(s(PkSurfaceLight.accentLine, PkSurfaceDark.accentLine)),
           errorBorder: border(PkColors.error),
           focusedErrorBorder: border(PkColors.error),
           disabledBorder: border(s(PkSurfaceLight.border, PkSurfaceDark.border)),

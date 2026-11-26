@@ -59,14 +59,15 @@ const PK_USAGE = {
   react: `import { Cube } from "@phosphor-icons/react";
 
 export default function Badge() {
-  return <Cube size={24} weight="bold" color="#F9956B" />;
+  // Phosphor defaults to currentColor — tint with a token via CSS color.
+  return <Cube size={24} weight="bold" style={{ color: "var(--pk-tangerine-01)" }} />;
 }`,
   vue: `<script setup>
 import { PhCube } from "@phosphor-icons/vue";
 </script>
 
 <template>
-  <PhCube :size="24" weight="bold" color="#F9956B" />
+  <PhCube :size="24" weight="bold" :style="{ color: 'var(--pk-tangerine-01)' }" />
 </template>`,
   flutter: `import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -81,21 +82,22 @@ const RC_USAGE = {
   react: `import { Cube } from "@phosphor-icons/react";
 
 export default function Badge() {
-  return <Cube size={24} weight="bold" color="#FF4972" />;
+  // Phosphor defaults to currentColor — tint with a token via CSS color.
+  return <Cube size={24} weight="bold" style={{ color: "var(--rc-tangerine-01)" }} />;
 }`,
   vue: `<script setup>
 import { PhCube } from "@phosphor-icons/vue";
 </script>
 
 <template>
-  <PhCube :size="24" weight="bold" color="#FF4972" />
+  <PhCube :size="24" weight="bold" :style="{ color: 'var(--rc-tangerine-01)' }" />
 </template>`,
   flutter: `import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 PhosphorIcon(
   PhosphorIcons.cube(PhosphorIconsStyle.bold),
   size: 24,
-  color: RcColors.primary80,
+  color: RcColors.tangerine01,
 )`,
 };
 
@@ -130,7 +132,7 @@ export default function Icons({ fw, setFw, product }) {
               label="Icon weight"
               items={[["regular", "Regular"], ["bold", "Bold"], ["fill", "Fill"], ["duotone", "Duotone"]]}
             />
-            <span style={{ font: "500 11px var(--pk-mono)", color: "var(--pk-text-faint)" }}>
+            <span style={{ font: "500 11px var(--hub-mono)", color: "var(--hub-text-faint)" }}>
               {CURATED.length} icons · click to copy import
             </span>
           </div>
@@ -143,7 +145,7 @@ export default function Icons({ fw, setFw, product }) {
           </div>
           <p className="ph-note">
             Need an icon that isn't here? Browse the full set at{" "}
-            <a href="https://phosphoricons.com" target="_blank" rel="noreferrer" style={{ color: "var(--pk-accent-ink)" }}>phosphoricons.com</a>{" "}
+            <a href="https://phosphoricons.com" target="_blank" rel="noreferrer" style={{ color: "var(--hub-accent-ink)" }}>phosphoricons.com</a>{" "}
             and install the package below — the hub only previews a representative subset.
           </p>
 
@@ -158,7 +160,7 @@ export default function Icons({ fw, setFw, product }) {
       ) : (
         <>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 18, flexWrap: "wrap" }}>
-            <span style={{ font: "500 11px var(--pk-mono)", color: "var(--pk-text-faint)" }}>
+            <span style={{ font: "500 11px var(--hub-mono)", color: "var(--hub-text-faint)" }}>
               {TX_CATEGORY_ICONS.length} icons · click to copy SVG
             </span>
           </div>

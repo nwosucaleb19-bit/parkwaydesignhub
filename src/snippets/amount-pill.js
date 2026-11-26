@@ -6,9 +6,9 @@
 
 const PILL_CSS = `.pk-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .pk-pill { position: relative; overflow: hidden; height: 45px; padding: 12px 16px;
-  border: 2px solid transparent; border-radius: 10px; background: var(--pk-pill-bg); cursor: pointer;
+  border: 2px solid transparent; border-radius: var(--pk-radius-lg); background: var(--pk-pill-bg); cursor: pointer;
   font: 600 12px/1.415 Manrope; color: var(--pk-text); white-space: nowrap; }
-.pk-pill[aria-checked="true"] { background: var(--pk-pill-selected-bg); border-color: var(--pk-tangerine-01); }
+.pk-pill[aria-checked="true"] { background: var(--pk-pill-selected-bg); border-color: var(--pk-accent-line); }
 .pk-pill__check { position: absolute; top: -2px; right: -2px; display: block; pointer-events: none; }`;
 
 export const reactAmountPill = `// PkAmountPills.jsx — Parkway Wallet
@@ -134,8 +134,9 @@ class PkAmountPill extends StatelessWidget {
       child: Material(
         color: bg,
         clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10),
-          side: BorderSide(width: 2, color: selected ? PkColors.tangerine01 : Colors.transparent)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PkRadius.lg),
+          side: BorderSide(width: 2, color: selected
+            ? (dark ? PkSurfaceDark.accentLine : PkSurfaceLight.accentLine) : Colors.transparent)),
         child: InkWell(
           onTap: onTap,
           child: Stack(children: [

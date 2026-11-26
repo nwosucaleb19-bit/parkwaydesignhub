@@ -126,7 +126,7 @@ export default function RcSearchInput({
           onBlur={() => setFocused(false)}
           style={{
             flex: 1, border: 0, background: "transparent", outline: "none",
-            font: "400 16px/24px 'Noto Sans', sans-serif",
+            font: "400 16px/24px Manrope, sans-serif",
             color: "#141519",
           }}
           {...rest}
@@ -158,7 +158,7 @@ export default function RcSearchInput({
             <div key={i} style={{
               display: "flex", alignItems: "center", gap: 10,
               padding: "11px 14px", cursor: "pointer",
-              fontFamily: "'Noto Sans', sans-serif", fontSize: 15,
+              fontFamily: "Manrope, sans-serif", fontSize: 15,
               borderBottom: i < suggestions.length - 1 ? "1px solid #9ea2b322" : "none",
             }}>
               <MagnifyingGlass size={14} color="#838799" />
@@ -219,7 +219,7 @@ class _RcSearchInputState extends State<RcSearchInput> {
                 child: TextField(
                   controller: _ctrl,
                   onChanged: widget.onSearch,
-                  style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 16),
+                  style: const TextStyle(fontFamily: 'Manrope', fontSize: 16),
                   decoration: InputDecoration(
                     hintText: widget.placeholder,
                     hintStyle: const TextStyle(color: Color(0xFF838799)),
@@ -248,7 +248,7 @@ class _RcSearchInputState extends State<RcSearchInput> {
               boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 16, offset: Offset(0, 8))]),
             child: Column(children: widget.suggestions.asMap().entries.map((e) => ListTile(
               leading: const Icon(Icons.search, size: 18, color: Color(0xFF838799)),
-              title: Text(e.value, style: const TextStyle(fontFamily: 'Noto Sans', fontSize: 15)),
+              title: Text(e.value, style: const TextStyle(fontFamily: 'Manrope', fontSize: 15)),
               dense: true,
               onTap: () { _ctrl.text = e.value; widget.onSearch?.call(e.value); },
             )).toList()),
@@ -267,7 +267,7 @@ const PROPS_ROWS = [
   ["showSuggestions","boolean",      "false",     "Whether to render the suggestions panel when focused."],
 ];
 
-const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--pk-line-soft)" };
+const ROW = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "14px 2px", borderBottom: "1px solid var(--hub-line-soft)" };
 
 export default function InputsSearch({ fw, setFw }) {
   const app = useTheme();
@@ -287,7 +287,7 @@ export default function InputsSearch({ fw, setFw }) {
       </Lead>
 
       <SectionHeader label="Playground" />
-      <div style={{ border: "1px solid var(--pk-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
+      <div style={{ border: "1px solid var(--hub-line)", borderRadius: 12, padding: "2px 18px", marginTop: 6 }}>
         <ModeRow mode={mode} setMode={setMode} />
         <div style={{ ...ROW, borderBottom: 0 }}>
           <span className="ph-rowlabel">State</span>
@@ -307,10 +307,10 @@ export default function InputsSearch({ fw, setFw }) {
           { label: "Default bg",      value: RC_INPUT.background.filledDefault },
           { label: "Focused bg",      value: RC_INPUT.background.filledFocused },
         ].map(({ label: l, value }) => (
-          <div key={l} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, border: "1px solid var(--pk-line)", background: "var(--pk-surface-raised)" }}>
-            <span style={{ width: 14, height: 14, borderRadius: "50%", background: value, flexShrink: 0, border: "1px solid var(--pk-line)" }} />
+          <div key={l} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 8, border: "1px solid var(--hub-line)", background: "var(--hub-raised)" }}>
+            <span style={{ width: 14, height: 14, borderRadius: "50%", background: value, flexShrink: 0, border: "1px solid var(--hub-line)" }} />
             <span className="ph-rowlabel">{l}</span>
-            <code style={{ fontSize: 12, color: "var(--pk-text-faint)" }}>{value}</code>
+            <code style={{ fontSize: 12, color: "var(--hub-text-faint)" }}>{value}</code>
           </div>
         ))}
       </div>
